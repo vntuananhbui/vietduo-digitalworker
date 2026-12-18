@@ -1,0 +1,27 @@
+{
+  "format": "vietduo.team",
+  "version": 1,
+  "team": {
+    "name": "VietDuo包工头主管",
+    "description": "Shared from VietDuo. Bots, skills, group chats and routines arrive as new copies; routines start paused and chat history never travels.",
+    "members": [
+      {
+        "key": "vietduo",
+        "name": "VietDuo包工头主管",
+        "title": "Specialist",
+        "description": "",
+        "appearance": {
+          "color": "coral",
+          "mascotExpression": "happy"
+        }
+      }
+    ],
+    "room": {
+      "name": "VietDuo包工头主管 Room",
+      "bulletin": "",
+      "defaultResponder": {
+        "kind": "mentions"
+      }
+    }
+  }
+}

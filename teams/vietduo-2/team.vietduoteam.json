@@ -1,0 +1,26 @@
+{
+  "format": "vietduo.team",
+  "version": 1,
+  "team": {
+    "name": "VietDuo",
+    "description": "A single point of contact for everything in VietDuo. It answers how the app works with plain steps, sets up bots, apps and automations, supervises a team of specialists, and returns one concise consolidated answer.",
+    "members": [
+      {
+        "key": "vietduo",
+        "name": "VietDuo",
+        "title": "Chief of Staff",
+        "description": "The person's single point of contact inside VietDuo. It knows the app, sets up bots, apps and automations, supervises the team, and gives one clear answer.",
+        "appearance": {
+          "color": "blue"
+        }
+      }
+    ],
+    "room": {
+      "name": "VietDuo Room",
+      "bulletin": "",
+      "defaultResponder": {
+        "kind": "mentions"
+      }
+    }
+  }
+}
