@@ -64,11 +64,14 @@
       "package": "packages/engineering.md",
       "manifest": "teams/engineering/team.vietduoteam.json",
       "readme": "teams/engineering/README.md",
-      "members": 4,
+      "members": 5,
       "skills": [
         "teams/engineering/skills/architecture-decision/SKILL.md",
         "teams/engineering/skills/implementation-plan/SKILL.md",
-        "teams/engineering/skills/release-readiness/SKILL.md"
+        "teams/engineering/skills/release-readiness/SKILL.md",
+        "teams/engineering/skills/systematic-debugging/SKILL.md",
+        "teams/engineering/skills/test-driven-development/SKILL.md",
+        "teams/engineering/skills/verification-before-completion/SKILL.md"
       ],
       "requires": {
         "apps": [
@@ -99,6 +102,12 @@
           "name": "Rigel",
           "color": "orange",
           "mascotExpression": "curious"
+        },
+        {
+          "key": "kestrel",
+          "name": "Kestrel",
+          "color": "pink",
+          "mascotExpression": "focused"
         }
       ]
     },
@@ -681,81 +690,6 @@
           "name": "Daily AI News Report",
           "color": "red",
           "mascotBody": "cursor"
-        }
-      ]
-    },
-    {
-      "slug": "dev-team",
-      "name": "Dev Team",
-      "summary": "A department shared from VietDuo.",
-      "category": "Community",
-      "outcome": "Recreate this team without copying chat history or private settings.",
-      "setupMinutes": 6,
-      "package": "packages/dev-team.md",
-      "manifest": "teams/dev-team/team.vietduoteam.json",
-      "readme": "teams/dev-team/README.md",
-      "members": 6,
-      "skills": [
-        "teams/dev-team/skills/brainstorming/SKILL.md",
-        "teams/dev-team/skills/doc-coauthoring/SKILL.md",
-        "teams/dev-team/skills/find-skills/SKILL.md",
-        "teams/dev-team/skills/frontend-design/SKILL.md",
-        "teams/dev-team/skills/pptx/SKILL.md",
-        "teams/dev-team/skills/requesting-code-review/SKILL.md",
-        "teams/dev-team/skills/supabase-postgres-best-practices/SKILL.md",
-        "teams/dev-team/skills/systematic-debugging/SKILL.md",
-        "teams/dev-team/skills/technical-documentation/SKILL.md",
-        "teams/dev-team/skills/test-driven-development/SKILL.md",
-        "teams/dev-team/skills/ui-ux-pro-max/SKILL.md",
-        "teams/dev-team/skills/vercel-react-best-practices/SKILL.md",
-        "teams/dev-team/skills/verification-before-completion/SKILL.md",
-        "teams/dev-team/skills/web-design-guidelines/SKILL.md",
-        "teams/dev-team/skills/webapp-testing/SKILL.md",
-        "teams/dev-team/skills/writing-plans/SKILL.md"
-      ],
-      "requires": {
-        "apps": []
-      },
-      "folder": "teams/dev-team",
-      "kind": "department",
-      "main": "teams/dev-team/team.md",
-      "author": "Hemant",
-      "avatars": [
-        {
-          "key": "kestrel",
-          "name": "Kestrel",
-          "color": "pink",
-          "mascotBody": "shield"
-        },
-        {
-          "key": "sage",
-          "name": "Sage",
-          "color": "yellow",
-          "mascotBody": "obj-book"
-        },
-        {
-          "key": "scout",
-          "name": "Scout",
-          "color": "purple",
-          "mascotBody": "obj-magnifier"
-        },
-        {
-          "key": "pixel",
-          "name": "Pixel",
-          "color": "orange",
-          "mascotBody": "obj-palette"
-        },
-        {
-          "key": "forge",
-          "name": "Forge",
-          "color": "red",
-          "mascotBody": "hexagon"
-        },
-        {
-          "key": "nova",
-          "name": "Nova",
-          "color": "blue",
-          "mascotBody": "star"
         }
       ]
     },
