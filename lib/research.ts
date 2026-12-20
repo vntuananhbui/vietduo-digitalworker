@@ -160,7 +160,6 @@ export const fieldNotes: FieldNote[] = [
       handle: "@ridark_eth",
       url: "https://x.com/ridark_eth/status/2092292504066429381",
     },
-    relatedPlaybookId: "grok-ridark-eth",
   },
   {
     id: "newsletter-detox",
@@ -256,7 +255,6 @@ export const fieldNotes: FieldNote[] = [
       handle: "@AlexFinn",
       url: "https://x.com/AlexFinn/status/2090939211159650633",
     },
-    relatedPlaybookId: "grok-alexfinn",
   },
   {
     id: "recovered-value-proof-request",
@@ -298,7 +296,6 @@ export const claimReviews: ClaimReview[] = [
       { label: "Source post", url: "https://x.com/farzyness/status/2090545251681284426" },
       { label: "Public ledger", url: "https://farzad.money" },
     ],
-    relatedPlaybookId: "grok-farzyness",
   },
   {
     id: "sponsorship-desk",
@@ -316,7 +313,6 @@ export const claimReviews: ClaimReview[] = [
     missing: "No connected payment, signed contract, settlement date, or net revenue figure has been supplied to VietDuo Digital Worker.",
     reviewedAt: "2026-08-29",
     sources: [{ label: "Creator's post", url: "https://x.com/AlexFinn/status/2090939211159650633" }],
-    relatedPlaybookId: "grok-alexfinn",
   },
   {
     id: "recovered-value",
@@ -355,7 +351,6 @@ export const claimReviews: ClaimReview[] = [
       { label: "Template post", url: "https://x.com/HouseHackerJon/status/2093457687925362851" },
     ],
     template: { name: "Grant General Manager", url: "https://x.ai/bot/fkM4b8n4RqZTbrq5fw5L_" },
-    relatedPlaybookId: "grok-househackerjon",
   },
   {
     id: "churn-winback",
@@ -373,7 +368,6 @@ export const claimReviews: ClaimReview[] = [
     missing: "No amount, billing window, recovered-customer list, or connected revenue record is available.",
     reviewedAt: "2026-08-29",
     sources: [{ label: "Creator's post", url: "https://x.com/liam_fallen/status/2090355235751379002" }],
-    relatedPlaybookId: "grok-liam-fallen",
   },
   {
     id: "crypto-desk-claim",
@@ -391,7 +385,6 @@ export const claimReviews: ClaimReview[] = [
     missing: "No exchange or wallet connection, deposit history, transaction ledger, or independent attribution to the Grok Bot setup is available.",
     reviewedAt: "2026-08-29",
     sources: [{ label: "Creator's post", url: "https://x.com/ridark_eth/status/2091588150103589286" }],
-    relatedPlaybookId: "grok-ridark-eth",
   },
   {
     id: "polymarket-disputed",
@@ -409,7 +402,6 @@ export const claimReviews: ClaimReview[] = [
     missing: "X Community Notes says the dashboard and linked account history do not support the stated timeline. Treat this as publicly challenged, not a result to copy.",
     reviewedAt: "2026-08-29",
     sources: [{ label: "Claim and Community Note", url: "https://x.com/Argona0x/status/2091946932037906774" }],
-    relatedPlaybookId: "grok-argona0x",
   },
 ];
 

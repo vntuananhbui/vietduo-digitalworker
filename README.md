@@ -15,12 +15,12 @@ Each digital worker is a team of AI bots built around one clear outcome: growing
 
 | Team | Outcome | Bots | Markdown |
 | --- | --- | ---: | --- |
+| [Engineering Team](teams/engineering) | Take a software change from intent to a verified release | 5 | [Open](packages/engineering.md) |
 | [SEO Growth Team](teams/seo-growth) | Prioritize search work most likely to grow qualified traffic | 4 | [Open](packages/seo-growth.md) |
-| [Engineering Team](teams/engineering) | Take a software change from intent to a verified release | 4 | [Open](packages/engineering.md) |
 | [100x Marketing Team](teams/100x-marketing) | Launch a focused campaign and make a stop-or-scale decision | 4 | [Open](packages/100x-marketing.md) |
-| [Reddit Lead Miner](teams/reddit-lead-miner) | Find qualified Reddit leads with source evidence | 2 | [Open](packages/reddit-lead-miner.md) |
+| [Short-Form Video Studio](teams/short-form-video-studio) | Turn a source into an original one-minute vertical video | 4 | [Open](packages/short-form-video-studio.md) |
 | [Competitor Watch](teams/competitor-watch) | Turn material competitor changes into a decision brief | 2 | [Open](packages/competitor-watch.md) |
-| [Inbox Follow-up](teams/inbox-follow-up) | Recover sales conversations where your team owes the next step | 2 | [Open](packages/inbox-follow-up.md) |
+| [Diagram Architect](teams/diagram-architect) | Turn documents and ideas into editable diagrams | 1 | [Open](packages/diagram-architect.md) |
 
 The full list lives in [`catalog.json`](catalog.json).
 
