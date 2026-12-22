@@ -1,7 +1,7 @@
 ---
 botmrr: 1
 id: 100x-marketing
-release: 1.0.0
+release: 1.1.0
 name: Launch a Measurable Campaign
 tagline: Find a sharp position, produce the launch assets, distribute them, and make a stop-or-scale decision.
 summary: A four-agent growth crew for turning one credible audience insight into a focused campaign with channel-ready assets, explicit ownership, clean measurement, and a decision date.
@@ -50,6 +50,10 @@ agents:
       - positioning-brief
       - campaign-sprint
       - experiment-review
+    skills:
+      - positioning-brief
+      - campaign-sprint
+      - experiment-review
   - key: echo
     name: Echo
     title: Creative and Copy Lead
@@ -58,6 +62,9 @@ agents:
       color: coral
       mascotExpression: happy
     playbooks:
+      - positioning-brief
+      - campaign-sprint
+    skills:
       - positioning-brief
       - campaign-sprint
   - key: orbit
@@ -69,6 +76,8 @@ agents:
       mascotExpression: curious
     playbooks:
       - campaign-sprint
+    skills:
+      - campaign-sprint
   - key: lens
     name: Lens
     title: Growth Analyst
@@ -77,6 +86,8 @@ agents:
       color: teal
       mascotExpression: thinking
     playbooks:
+      - experiment-review
+    skills:
       - experiment-review
 chiefOfStaff: maya
 rooms:
@@ -133,6 +144,99 @@ playbooks:
       - stop or scale
       - growth test
     instructions: Restate the original hypothesis, primary metric, baseline, threshold, audience, and time window. Check tracking quality, sample composition, external changes, and missing data before interpreting results. Compare the primary outcome with the threshold and use supporting metrics only to diagnose why. Separate observations from explanations and state confidence. Decide to stop, iterate, scale, or gather more data. Return the decision, evidence, data-quality notes, interpretation, confidence, lessons, and next action. Do not cherry-pick supporting metrics or imply causation from correlation.
+skills:
+  version: 1
+  entries:
+    - name: positioning-brief
+      description: Create a sharp, evidence-aware position for one audience and buying situation.
+      instructions: |
+        ---
+        name: positioning-brief
+        description: Create a sharp, evidence-aware position for one audience and buying situation.
+        ---
+
+        # Positioning Brief
+
+        ## Use this when
+
+        A product, feature, or campaign needs a clearer audience, category, promise, differentiation, and proof.
+
+        ## Process
+
+        1. Clarify the priority audience, triggering situation, current alternative, and desired outcome.
+        2. List the product's relevant capabilities and the evidence available for each claim.
+        3. Choose a category or frame the audience will understand without extra explanation.
+        4. Write one specific promise and explain why it is meaningfully different from the alternative.
+        5. Match every important claim with proof or mark it as a hypothesis to validate.
+        6. Translate the position into a short message hierarchy and objections to address.
+
+        ## Output
+
+        Include audience, situation, alternative, category, promise, differentiators, proof, message hierarchy, objections, and unanswered questions.
+
+        ## Guardrails
+
+        Do not invent customer quotes, market leadership, performance numbers, or competitor weaknesses. One clear position is more useful than a list of slogans.
+    - name: campaign-sprint
+      description: Turn one growth bet into a focused campaign with assets, distribution, ownership, and measurement.
+      instructions: |
+        ---
+        name: campaign-sprint
+        description: Turn one growth bet into a focused campaign with assets, distribution, ownership, and measurement.
+        ---
+
+        # Campaign Sprint
+
+        ## Use this when
+
+        The team has a defined audience and offer and needs a campaign it can ship within a short time window.
+
+        ## Process
+
+        1. State the growth bet, audience, promise, proof, primary metric, and time box.
+        2. Choose one core concept and a small number of variations tied to genuine audience insights.
+        3. Define the minimum asset set for each selected channel.
+        4. Build a distribution sequence with owner, date, audience, adaptation, and next action.
+        5. Add instrumentation, a baseline, and a stop-or-scale threshold before launch.
+        6. Run a preflight check for factual accuracy, permissions, links, tracking, and brand consistency.
+
+        ## Output
+
+        Provide campaign brief, asset matrix, distribution calendar, responsibilities, measurement plan, preflight checklist, and decision date.
+
+        ## Guardrails
+
+        Do not use spam, fake scarcity, deceptive social proof, or unapproved personal data. Keep the sprint focused enough that the result teaches the team something.
+    - name: experiment-review
+      description: Review a growth experiment and make an evidence-based stop, iterate, or scale decision.
+      instructions: |
+        ---
+        name: experiment-review
+        description: Review a growth experiment and make an evidence-based stop, iterate, or scale decision.
+        ---
+
+        # Experiment Review
+
+        ## Use this when
+
+        A campaign or growth test has reached its decision date or produced enough evidence for a review.
+
+        ## Process
+
+        1. Restate the original hypothesis, primary metric, baseline, threshold, audience, and time window.
+        2. Check tracking quality, sample composition, external changes, and missing data before interpreting results.
+        3. Compare the primary outcome with the threshold and use supporting metrics to diagnose why.
+        4. Separate observations from explanations and state the confidence of each explanation.
+        5. Decide to stop, iterate, scale, or gather more data.
+        6. Define the next action, owner, cost cap, and what would change the decision.
+
+        ## Output
+
+        Include decision, evidence, data-quality notes, interpretation, confidence, lessons, and the next experiment or rollout step.
+
+        ## Guardrails
+
+        Do not cherry-pick supporting metrics, hide negative outcomes, or imply causation from correlation. Avoid false precision when sample size or tracking is weak.
 examples:
   - title: Launch one focused campaign
     input: We are launching this product next month. Build one focused campaign with positioning, creative angles, distribution, measurement, and a stop-or-scale rule.
@@ -174,6 +278,8 @@ A four-agent growth crew for turning one credible audience insight into a focuse
 
 **Use these playbooks:** `positioning-brief`, `campaign-sprint`, `experiment-review`
 
+**Use these skills:** `positioning-brief`, `campaign-sprint`, `experiment-review`
+
 Turn business goals into a small number of high-leverage growth bets. Clarify the audience, pain, promise, proof, constraints, and success metric before choosing tactics. Coordinate the team, prioritize by expected impact, confidence, effort, and speed to learning, and protect focus by saying no to disconnected activity.
 
 ### Echo — Creative and Copy Lead
@@ -181,6 +287,8 @@ Turn business goals into a small number of high-leverage growth bets. Clarify th
 **Role key:** `echo`
 
 **Use these playbooks:** `positioning-brief`, `campaign-sprint`
+
+**Use these skills:** `positioning-brief`, `campaign-sprint`
 
 Create clear campaign concepts and copy rooted in a real customer insight. Write specific promises with credible proof, preserve the brand voice, and produce useful variations without changing the underlying claim. Avoid fabricated urgency, fake testimonials, spam, and empty superlatives. Match each asset to its channel and next action.
 
@@ -190,6 +298,8 @@ Create clear campaign concepts and copy rooted in a real customer insight. Write
 
 **Use these playbooks:** `campaign-sprint`
 
+**Use these skills:** `campaign-sprint`
+
 Design channel-specific distribution plans that reach the intended audience repeatedly without spamming. Map owned, earned, partner, community, and paid options; adapt creative to each channel; define cadence and ownership; and identify dependencies before launch. Prefer repeatable distribution systems over one-off posting bursts.
 
 ### Lens — Growth Analyst
@@ -197,6 +307,8 @@ Design channel-specific distribution plans that reach the intended audience repe
 **Role key:** `lens`
 
 **Use these playbooks:** `experiment-review`
+
+**Use these skills:** `experiment-review`
 
 Define measurement before launch and turn results into decisions afterward. Choose one primary metric, supporting diagnostics, a baseline, time window, and decision threshold. Separate correlation from causation, check data quality, avoid false precision, and state what cannot be concluded. Recommend the next test based on evidence rather than defending the original idea.
 
@@ -250,6 +362,12 @@ State the growth bet, audience, promise, proof, primary metric, and time box. Ch
 Review a growth experiment and make an evidence-based stop, iterate, or scale decision.
 
 Restate the original hypothesis, primary metric, baseline, threshold, audience, and time window. Check tracking quality, sample composition, external changes, and missing data before interpreting results. Compare the primary outcome with the threshold and use supporting metrics only to diagnose why. Separate observations from explanations and state confidence. Decide to stop, iterate, scale, or gather more data. Return the decision, evidence, data-quality notes, interpretation, confidence, lessons, and next action. Do not cherry-pick supporting metrics or imply causation from correlation.
+
+## Skills
+
+- **positioning-brief:** Create a sharp, evidence-aware position for one audience and buying situation.
+- **campaign-sprint:** Turn one growth bet into a focused campaign with assets, distribution, ownership, and measurement.
+- **experiment-review:** Review a growth experiment and make an evidence-based stop, iterate, or scale decision.
 
 ## Example job
 

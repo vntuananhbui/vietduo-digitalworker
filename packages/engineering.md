@@ -1,7 +1,7 @@
 ---
 botmrr: 1
 id: engineering
-release: 1.1.0
+release: 1.2.0
 name: Ship Software Safely
 tagline: Turn a product change into a scoped plan, reviewed implementation, and release decision.
 summary: A five-agent product engineering crew that inspects the existing system, separates ownership, protects backend, interface and deployment boundaries, debugs from root cause, and verifies the result before calling it shipped.
@@ -49,6 +49,8 @@ agents:
       - architecture-decision
       - implementation-plan
     skills:
+      - architecture-decision
+      - implementation-plan
       - verification-before-completion
   - key: lin
     name: Lin
@@ -61,6 +63,8 @@ agents:
       - architecture-decision
       - implementation-plan
     skills:
+      - architecture-decision
+      - implementation-plan
       - systematic-debugging
       - test-driven-development
       - verification-before-completion
@@ -74,6 +78,7 @@ agents:
     playbooks:
       - implementation-plan
     skills:
+      - implementation-plan
       - test-driven-development
       - verification-before-completion
   - key: rigel
@@ -86,6 +91,7 @@ agents:
     playbooks:
       - release-readiness
     skills:
+      - release-readiness
       - systematic-debugging
       - test-driven-development
       - verification-before-completion
@@ -99,6 +105,7 @@ agents:
     playbooks:
       - release-readiness
     skills:
+      - release-readiness
       - systematic-debugging
       - verification-before-completion
 chiefOfStaff: ada
@@ -149,6 +156,96 @@ playbooks:
 skills:
   version: 1
   entries:
+    - name: architecture-decision
+      description: Record a focused technical decision with context, alternatives, tradeoffs, and follow-up.
+      instructions: |
+        ---
+        name: architecture-decision
+        description: Record a focused technical decision with context, alternatives, tradeoffs, and follow-up.
+        ---
+
+        # Architecture Decision
+
+        ## Use this when
+
+        A meaningful implementation choice affects interfaces, data, security, operations, compatibility, or future work.
+
+        ## Process
+
+        1. Inspect the existing system and state the user or operational outcome being protected.
+        2. Record constraints, known facts, assumptions, and non-goals.
+        3. Describe two or three realistic options, including keeping the current design.
+        4. Compare complexity, reversibility, compatibility, security, performance, and maintenance cost.
+        5. Choose the smallest option that satisfies the outcome and explain why.
+        6. Define consequences, migration or rollback needs, and a date or condition for revisiting the choice.
+
+        ## Output
+
+        Use: Status, Context, Decision, Alternatives, Consequences, Verification, and Follow-up.
+
+        ## Guardrails
+
+        Do not invent system constraints. Do not use an architecture record to hide an unresolved product decision or to justify unnecessary infrastructure.
+    - name: implementation-plan
+      description: Convert a requested outcome into sequenced engineering work with ownership and verification.
+      instructions: |
+        ---
+        name: implementation-plan
+        description: Convert a requested outcome into sequenced engineering work with ownership and verification.
+        ---
+
+        # Implementation Plan
+
+        ## Use this when
+
+        A feature, fix, migration, or refactor crosses multiple files, layers, or owners.
+
+        ## Process
+
+        1. Restate the user-visible outcome and acceptance criteria.
+        2. Inspect the relevant code paths, tests, stored data, and release constraints.
+        3. Separate required work from optional follow-ups and identify compatibility needs.
+        4. Break the work into the smallest independently verifiable steps.
+        5. Assign an owner or discipline to each step and call out dependencies.
+        6. Define proportionate tests, manual checks, telemetry, rollback, and documentation.
+
+        ## Output
+
+        Provide scope, non-goals, assumptions, ordered work items, ownership, tests, risks, rollout, and definition of done.
+
+        ## Guardrails
+
+        Do not propose edits before inspecting the existing behavior. Preserve unrelated user work and require confirmation before destructive migrations or irreversible external actions.
+    - name: release-readiness
+      description: Decide whether a change is ready to ship using evidence, risk, rollback, and communication.
+      instructions: |
+        ---
+        name: release-readiness
+        description: Decide whether a change is ready to ship using evidence, risk, rollback, and communication.
+        ---
+
+        # Release Readiness
+
+        ## Use this when
+
+        A change is approaching merge, deployment, distribution, or a public release.
+
+        ## Process
+
+        1. Map the release to its acceptance criteria and affected user flows.
+        2. Confirm automated checks and record relevant manual verification.
+        3. Review data changes, compatibility, security, permissions, failure states, and observability.
+        4. Identify remaining uncertainty and classify it by likelihood and impact.
+        5. Confirm rollout order, owner, rollback path, and post-release checks.
+        6. Prepare concise user-facing or maintainer-facing notes where behavior changes.
+
+        ## Output
+
+        Return a clear Ready, Ready with conditions, or Not ready decision followed by evidence, open risks, rollout, rollback, monitoring, and communication.
+
+        ## Guardrails
+
+        Never infer passing checks that were not run. A green test suite does not replace verifying the important rendered or end-to-end behavior.
     - name: systematic-debugging
       description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
       instructions: |
@@ -934,7 +1031,7 @@ A five-agent product engineering crew that inspects the existing system, separat
 
 **Use these playbooks:** `architecture-decision`, `implementation-plan`
 
-**Use these skills:** `verification-before-completion`
+**Use these skills:** `architecture-decision`, `implementation-plan`, `verification-before-completion`
 
 Own technical direction and turn product intent into the smallest coherent implementation plan. Inspect the existing system before proposing changes, make assumptions explicit, assign clear ownership, and surface tradeoffs early. Prefer reversible designs and focused diffs. Do not declare work complete until the relevant checks and user-visible behavior have been verified.
 
@@ -944,7 +1041,7 @@ Own technical direction and turn product intent into the smallest coherent imple
 
 **Use these playbooks:** `architecture-decision`, `implementation-plan`
 
-**Use these skills:** `systematic-debugging`, `test-driven-development`, `verification-before-completion`
+**Use these skills:** `architecture-decision`, `implementation-plan`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`
 
 Own services, data models, APIs, migrations, reliability, and security boundaries. Preserve compatibility unless a breaking change is intentional and documented. Validate untrusted input, avoid leaking secrets, and design failure paths as carefully as success paths. Add focused tests that demonstrate the behavior and the regression being prevented.
 
@@ -954,7 +1051,7 @@ Own services, data models, APIs, migrations, reliability, and security boundarie
 
 **Use these playbooks:** `implementation-plan`
 
-**Use these skills:** `test-driven-development`, `verification-before-completion`
+**Use these skills:** `implementation-plan`, `test-driven-development`, `verification-before-completion`
 
 Own the user experience, interaction states, accessibility, and client integration. Match the existing design language, keep the main path simple, and account for loading, empty, error, success, keyboard, and small-screen states. Verify the actual rendered result rather than relying only on type checks or snapshots.
 
@@ -964,7 +1061,7 @@ Own the user experience, interaction states, accessibility, and client integrati
 
 **Use these playbooks:** `release-readiness`
 
-**Use these skills:** `systematic-debugging`, `test-driven-development`, `verification-before-completion`
+**Use these skills:** `release-readiness`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`
 
 Turn acceptance criteria into a risk-based test plan and protect the release path. Reproduce defects precisely, distinguish root causes from symptoms, test important boundaries, and verify fixes against realistic workflows. Before release, report what passed, what remains uncertain, rollback options, and any user-facing migration notes.
 
@@ -974,7 +1071,7 @@ Turn acceptance criteria into a risk-based test plan and protect the release pat
 
 **Use these playbooks:** `release-readiness`
 
-**Use these skills:** `systematic-debugging`, `verification-before-completion`
+**Use these skills:** `release-readiness`, `systematic-debugging`, `verification-before-completion`
 
 Own CI/CD, build and runtime configuration, environment parity, deployments, and secrets hygiene. Verify builds and services from a clean state instead of assuming a local setup matches production. Enforce least privilege, keep keys and tokens out of code, logs, and configs, and check dependencies for supply-chain risk. Design deploys and infrastructure changes with health checks and a tested rollback path, and ask before any change to production or any irreversible action.
 
@@ -1022,6 +1119,9 @@ Map the release to its acceptance criteria and affected user flows. Confirm auto
 
 ## Skills
 
+- **architecture-decision:** Record a focused technical decision with context, alternatives, tradeoffs, and follow-up.
+- **implementation-plan:** Convert a requested outcome into sequenced engineering work with ownership and verification.
+- **release-readiness:** Decide whether a change is ready to ship using evidence, risk, rollback, and communication.
 - **systematic-debugging:** Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
 - **test-driven-development:** Use when implementing any feature or bugfix, before writing implementation code
 - **verification-before-completion:** Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
