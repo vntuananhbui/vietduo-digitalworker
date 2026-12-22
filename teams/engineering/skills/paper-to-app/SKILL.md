@@ -48,17 +48,18 @@ Use your platform's delegation tool (`coordinate_bots` in VietDuo), with one own
 | Stage | Owner | Skill | Gate you check yourself |
 |---|---|---|---|
 | A. Method | Backend | `build-paper-method` | you ran the tests; `results/metrics.json` is written by a script; every X, G and E has a verdict |
-| B. Product | Frontend | `build-demo-product` | you opened the landing page and the app, and finished the main job with your own input |
-| C. Package | DevOps | - | one command starts it from a fresh copy; README is true; no secrets, no outside requests; when an installed app was asked for, the package is built |
+| B. Product | Frontend | `build-demo-product` | you opened the landing page and the app, and finished the main job with your own input; you compared three rows of `docs/NUMBERS.md` with the paper; no temporary files are left |
+| C. Package | DevOps | - | one command starts it from a fresh copy; README is true; no secrets, no outside requests; when an installed app was asked for, the package is built, opens on the landing page, and passes the built-app test in section 6 |
 | D. Check | QA | `check-paper-app` | `docs/QA.md` covers every contract item and every request, on a named commit |
 | E. Deliver | DevOps | `native-app-delivery` in VietDuo | see section 6 |
 
 - The frontend may design once the contract exists, but uses the real method from A, never a stand-in.
 - Start QA only when A, B and C have passed and the version is frozen. Checking a half-built app spends tokens on checks that must be repeated.
-- "Done" from a teammate is a claim. Open the files, look at the pages, rerun one command. Read what was skipped too: a required step that was skipped fails the gate, whatever the reason given.
+- "Done" from a teammate is a claim. Open the files, look at the pages, rerun one command. Read what was skipped too: a required step that was skipped fails the gate, unless you can quote the sentence in the skill that allows it.
 - QA never fixes what QA found, and you never do a teammate's stage. If you can choose models, run QA on a different model family from the builders; if not, say so in the report.
 - Commit after each gate, so the version QA checked is the version you deliver.
-- Record every hand-off in `docs/HANDOFFS.md`: stage, owner, time sent, time returned, gate result, steps skipped.
+- Record every hand-off in `docs/HANDOFFS.md`: stage, owner, time sent, time returned, gate result, steps skipped. A stage has not passed while any of its rows, rework included, has no return time or result.
+- Check which model a teammate is on when you hand over and when it returns. A platform may switch models by itself at a usage limit. If that happened, record it, and have the intended model reread what the other one changed before the stage passes.
 
 ## 5. Fix rounds
 Most of the cost of a job is in checking and fixing, so keep rounds few and small.
@@ -72,7 +73,9 @@ Most of the cost of a job is in checking and fixing, so keep rounds few and smal
 ## 6. Deliver
 Only after QA's verdict is "ready" for the exact version being delivered, or the owner has accepted the conditions.
 - When the owner asked for an app on their computer, install it so it opens without a command and, in VietDuo, register it in **Desktop Apps**. Use the tools already on the computer.
-- If an app with the same name exists and is not an earlier version of this one, stop and ask. Keep an earlier version of this one so it can be restored. Never touch any other app.
+- **Built-app test, before installing.** An app window can silently ignore things a browser does. In the built app, try every button that opens, saves, downloads, prints or copies, and confirm the file is really on disk with the right content. Check that saved work is still there after quitting and reopening. List anything you could not try by hand.
+- The app opens on the landing page, and every page has a way back.
+- If an app with the same name exists and is not an earlier version of this one, stop and ask. Move an earlier version of this one into the project folder so it can be restored; left beside the new one, it gets opened by mistake. Never touch any other app.
 - Open the installed app once, finish the main job in it, and confirm it holds the version QA checked.
 - No public page or link without the owner's yes, each time.
 

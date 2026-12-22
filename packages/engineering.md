@@ -952,17 +952,18 @@ skills:
         | Stage | Owner | Skill | Gate you check yourself |
         |---|---|---|---|
         | A. Method | Backend | `build-paper-method` | you ran the tests; `results/metrics.json` is written by a script; every X, G and E has a verdict |
-        | B. Product | Frontend | `build-demo-product` | you opened the landing page and the app, and finished the main job with your own input |
-        | C. Package | DevOps | - | one command starts it from a fresh copy; README is true; no secrets, no outside requests; when an installed app was asked for, the package is built |
+        | B. Product | Frontend | `build-demo-product` | you opened the landing page and the app, and finished the main job with your own input; you compared three rows of `docs/NUMBERS.md` with the paper; no temporary files are left |
+        | C. Package | DevOps | - | one command starts it from a fresh copy; README is true; no secrets, no outside requests; when an installed app was asked for, the package is built, opens on the landing page, and passes the built-app test in section 6 |
         | D. Check | QA | `check-paper-app` | `docs/QA.md` covers every contract item and every request, on a named commit |
         | E. Deliver | DevOps | `native-app-delivery` in VietDuo | see section 6 |
 
         - The frontend may design once the contract exists, but uses the real method from A, never a stand-in.
         - Start QA only when A, B and C have passed and the version is frozen. Checking a half-built app spends tokens on checks that must be repeated.
-        - "Done" from a teammate is a claim. Open the files, look at the pages, rerun one command. Read what was skipped too: a required step that was skipped fails the gate, whatever the reason given.
+        - "Done" from a teammate is a claim. Open the files, look at the pages, rerun one command. Read what was skipped too: a required step that was skipped fails the gate, unless you can quote the sentence in the skill that allows it.
         - QA never fixes what QA found, and you never do a teammate's stage. If you can choose models, run QA on a different model family from the builders; if not, say so in the report.
         - Commit after each gate, so the version QA checked is the version you deliver.
-        - Record every hand-off in `docs/HANDOFFS.md`: stage, owner, time sent, time returned, gate result, steps skipped.
+        - Record every hand-off in `docs/HANDOFFS.md`: stage, owner, time sent, time returned, gate result, steps skipped. A stage has not passed while any of its rows, rework included, has no return time or result.
+        - Check which model a teammate is on when you hand over and when it returns. A platform may switch models by itself at a usage limit. If that happened, record it, and have the intended model reread what the other one changed before the stage passes.
 
         ## 5. Fix rounds
         Most of the cost of a job is in checking and fixing, so keep rounds few and small.
@@ -976,7 +977,9 @@ skills:
         ## 6. Deliver
         Only after QA's verdict is "ready" for the exact version being delivered, or the owner has accepted the conditions.
         - When the owner asked for an app on their computer, install it so it opens without a command and, in VietDuo, register it in **Desktop Apps**. Use the tools already on the computer.
-        - If an app with the same name exists and is not an earlier version of this one, stop and ask. Keep an earlier version of this one so it can be restored. Never touch any other app.
+        - **Built-app test, before installing.** An app window can silently ignore things a browser does. In the built app, try every button that opens, saves, downloads, prints or copies, and confirm the file is really on disk with the right content. Check that saved work is still there after quitting and reopening. List anything you could not try by hand.
+        - The app opens on the landing page, and every page has a way back.
+        - If an app with the same name exists and is not an earlier version of this one, stop and ask. Move an earlier version of this one into the project folder so it can be restored; left beside the new one, it gets opened by mistake. Never touch any other app.
         - Open the installed app once, finish the main job in it, and confirm it holds the version QA checked.
         - No public page or link without the owner's yes, each time.
 
@@ -1043,16 +1046,16 @@ skills:
         - Opens on a finished, interesting example, never an empty form. Offer an easy, a surprising and a hard example, and accept the user's own input.
         - Does every use case for real, from the user's own files or text to a result they can act on. The picture of the algorithm supports this; it does not replace it.
         - Runs the verified method, imported from the method stage. No second implementation, no canned answers.
-        - One plain sentence says the result, with any condition it depends on. The picture shows where it comes from, and a step view shows how the method got there.
+        - One plain sentence says the result. An answer that says "best", "at least" or "impossible" names beside it what it rests on: the source, and whether we checked it ourselves. The picture shows where it comes from, and a step view shows how the method got there.
         - The explanation uses the result on screen: for the match, route or score the user is looking at, show the evidence that produced it. The paper's own example is an extra, never the main explanation.
-        - Text describing a result is computed from that result. Test it on an input that gives the opposite outcome and on one shaped differently from the examples.
+        - Text describing a result is computed from that result. Test it on an input that gives the opposite outcome and on one of each kind the method treats differently. In a comparison, check the direction: "longer", "fewer" and "more than" must be true of every value on screen.
         - When the input changes or is invalid, the old result goes away or is clearly marked as old. An error message above a stale answer is a fault.
         - "Clear all" clears everything, including anything loaded with an example.
         - Designed states for empty, invalid, too large, no result and working, each saying what to do next.
         - User text is always inserted as text, never as HTML. Say where the input is processed.
         - Works by keyboard, with visible focus, 4.5:1 contrast and 44px touch targets.
         - Technical terms and formulas appear only in a separate section for experts: not on the landing page, in result sentences or in the explanation.
-        - Say clearly which results are the paper's and which are ours.
+        - Say clearly which results are the paper's and which are ours. "The original paper" means only the source paper, with its link.
         - The key interaction and its result fit on one 1440x900 screen without scrolling. On a phone the result comes right after the input.
         - Works offline: no CDN and no outside request.
 
@@ -1061,8 +1064,10 @@ skills:
         2. Look at every screenshot of the final version. After a small fix, retake and look at only the screens it changed.
         3. Finish every use case with your own input. Then use all examples, an invalid input and a very large input.
         4. Write down the three weakest things and fix them together. Do this twice at most; report what is still weak.
-        5. Check your pages against each line of `docs/REQUESTS.md`.
-        6. Write `docs/PRESENTER.md`: a 3-minute script in the owner's language, with every quoted number copied from the running app, saying what to click, what to say, likely questions and a fallback. It starts from the way the owner really opens the app, such as Desktop Apps, not from a developer command. Follow it exactly once.
+        5. Write `docs/NUMBERS.md`: for each number on the pages, the exact phrase used and the matching phrase and unit in the paper or result file. "194 comparisons on 50 trees" is not "194 trees".
+        6. Check your pages against each line of `docs/REQUESTS.md`.
+        7. Write `docs/PRESENTER.md`: a 3-minute script in the owner's language, with every quoted number copied from the running app, saying what to click, what to say, likely questions and a fallback. It starts from the way the owner really opens the app, such as Desktop Apps, not from a developer command. Follow it exactly once.
+        8. Delete your own temporary files from the product folder.
 
         Hand back links to the pages, the screenshots, each use case with its result, what was fixed and what is still weak.
     - name: check-paper-app
@@ -1083,13 +1088,13 @@ skills:
         1. **Clean copy.** Copy or clone the project to a new temporary folder and follow the README only. Never run checks in the team's own folder, because that overwrites their results.
         2. **Paper against contract.** Open the paper yourself. Confirm each use case, method step, example, guarantee and number at the section it cites, including who or what the claim is about. A wrong contract makes every later pass worthless.
         3. **Method.** Run the tests, then write your own cases without reading theirs first: the worked example, the guarantee at its exact boundary and just below it, repeated content, text in the owner's language, very short and very long input.
-        4. **Numbers.** Rerun the experiments. Compare every number in the pages, README and script, and the noun beside it, with `results/metrics.json` and with the paper.
-        5. **Use cases.** Finish each one from start to end in a real browser with data you made yourself, not the built-in examples. A use case that works only on the examples fails.
+        4. **Numbers.** Rerun the experiments. Compare every number in the pages, README and script, and the noun and unit beside it, with `results/metrics.json` and with the paper. `docs/NUMBERS.md` lists them; a number missing from it is a fault.
+        5. **Use cases.** Finish each one from start to end in a real browser with data you made yourself, not the built-in examples. Include one input of each kind the method treats differently, and every way of entering data (typed, drawn, file). Record the exact input, what you expected and what you saw. A use case that works only on the examples fails, whatever the scores.
         6. **Every control.** In every mode and on every result, click each control you can see, including back, clear and close, and check the screen after each click. A control that should not be there is a fault.
-        7. **Results.** Calculate at least two results outside the app and compare. Read each result sentence against the picture: does it still hold when the outcome is the opposite, or the input has a different shape? Enter bad input after a good result: the old answer must not still look current.
+        7. **Results.** Calculate at least two results outside the app and compare. Read each result sentence against the picture: does it still hold when the outcome is the opposite, or the input is of another kind? Is every "longer", "fewer" or "best" true of the values shown? Enter bad input after a good result: the old answer must not still look current.
         8. **Safety.** Paste `<img src=x onerror=alert(1)>` and a `<script>` tag into every input. Watch the network: nothing may leave the computer.
         9. **Finish.** Look at every page at 1440x900, 768x1024 and 390x844. Is the key result visible without scrolling on the first? Use it by keyboard only.
-        10. **Presenter script.** Follow it word for word, starting the way the owner opens the app.
+        10. **Presenter script.** Follow it word for word, starting the way the owner opens the app. When the app is packaged, do this in the built app, and try every button that opens, saves, downloads, prints or copies. Confirm each file on disk.
         11. **The owner's words.** Take every request in `docs/REQUESTS.md`, one by one. Mark each done or not done with evidence. Then read every sentence outside the expert section and list each technical term or formula you find; the list must be empty.
 
         Put everything that can be repeated (steps 1, 3, 4, 8 and the page sizes in 9) into scripts in `qa/` that one command runs, printing only failures and totals.
