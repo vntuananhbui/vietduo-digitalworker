@@ -229,6 +229,37 @@
       ]
     },
     {
+      "slug": "paper-chart-designer",
+      "name": "Paper Chart Designer",
+      "summary": "Turn results into one checked figure with its caption, for a paper, report or slide.",
+      "category": "Research",
+      "outcome": "The kind of chart that fits your message, with a one-line reason.",
+      "setupMinutes": 2,
+      "package": "packages/paper-chart-designer.md",
+      "manifest": "teams/paper-chart-designer/team.vietduoteam.json",
+      "readme": "teams/paper-chart-designer/README.md",
+      "members": 1,
+      "skills": [
+        "teams/paper-chart-designer/skills/design-figure/SKILL.md",
+        "teams/paper-chart-designer/skills/figure-kit/SKILL.md"
+      ],
+      "requires": {
+        "apps": []
+      },
+      "folder": "teams/paper-chart-designer",
+      "kind": "bot",
+      "main": "teams/paper-chart-designer/bot.md",
+      "author": "VietDuo",
+      "avatars": [
+        {
+          "key": "paper-chart-designer",
+          "name": "Paper Chart Designer",
+          "color": "purple",
+          "mascotExpression": "focused"
+        }
+      ]
+    },
+    {
       "slug": "short-form-video-studio",
       "name": "Short-Form Video Studio",
       "summary": "Turn a source video, article or idea into an original one-minute vertical video with script, voiceover and captions.",
