@@ -1,7 +1,7 @@
 ---
 botmrr: 2
 id: paper-chart-designer
-release: 1.0.0
+release: 1.1.0
 name: Paper Chart Designer
 tagline: Turn results into one checked figure with its caption, for a paper, report or slide.
 summary: Takes a results file (Excel or CSV, or numbers in the chat) and the one thing readers should see, picks the right kind among 58 charts and diagrams, draws it, checks it, and hands back PNG and PDF with a caption. Makes 12 kinds of interactive chart for a web page too. Never invents or hides a number, and never draws a message the data contradict.
