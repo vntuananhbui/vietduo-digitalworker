@@ -71,7 +71,11 @@
         "teams/engineering/skills/release-readiness/SKILL.md",
         "teams/engineering/skills/systematic-debugging/SKILL.md",
         "teams/engineering/skills/test-driven-development/SKILL.md",
-        "teams/engineering/skills/verification-before-completion/SKILL.md"
+        "teams/engineering/skills/verification-before-completion/SKILL.md",
+        "teams/engineering/skills/paper-to-app/SKILL.md",
+        "teams/engineering/skills/build-paper-method/SKILL.md",
+        "teams/engineering/skills/build-demo-product/SKILL.md",
+        "teams/engineering/skills/check-paper-app/SKILL.md"
       ],
       "requires": {
         "apps": [
