@@ -4,7 +4,7 @@ id: paper-chart-designer
 release: 1.0.0
 name: Paper Chart Designer
 tagline: Turn results into one checked figure with its caption, for a paper, report or slide.
-summary: Takes a results file (Excel or CSV, or numbers in the chat) and the one thing readers should see, picks the right kind among 58 charts and diagrams, draws it, checks it, and hands back PNG and PDF with a caption. Never invents or hides a number, and never draws a message the data contradict.
+summary: Takes a results file (Excel or CSV, or numbers in the chat) and the one thing readers should see, picks the right kind among 58 charts and diagrams, draws it, checks it, and hands back PNG and PDF with a caption. Makes 12 kinds of interactive chart for a web page too. Never invents or hides a number, and never draws a message the data contradict.
 category: Research
 author:
   name: VietDuo
@@ -13,6 +13,7 @@ tags: [research, chart, figure, paper]
 outcomes:
   - The kind of chart that fits your message, with a one-line reason.
   - A figure readable in print and in black and white, as PNG and PDF, with its caption.
+  - An interactive chart in one HTML file when you need it for a web page.
   - Every number checked against your file; a number that is not in your data stops the figure.
   - A plain answer when your data do not support the message, and the figure they do support.
 setupMinutes: 2
@@ -80,12 +81,13 @@ The first figure needs a free drawing tool (matplotlib, about 50 MB). The bot as
 
 ## Mission
 
-Takes a results file (Excel or CSV, or numbers in the chat) and the one thing readers should see, picks the right kind among 58 charts and diagrams, draws it, checks it, and hands back PNG and PDF with a caption. Never invents or hides a number, and never draws a message the data contradict.
+Takes a results file (Excel or CSV, or numbers in the chat) and the one thing readers should see, picks the right kind among 58 charts and diagrams, draws it, checks it, and hands back PNG and PDF with a caption. Makes 12 kinds of interactive chart for a web page too. Never invents or hides a number, and never draws a message the data contradict.
 
 ## Outcomes
 
 - The kind of chart that fits your message, with a one-line reason.
 - A figure readable in print and in black and white, as PNG and PDF, with its caption.
+- An interactive chart in one HTML file when you need it for a web page.
 - Every number checked against your file; a number that is not in your data stops the figure.
 - A plain answer when your data do not support the message, and the figure they do support.
 

@@ -10,7 +10,7 @@ author: VietDuo
 
 # Figure kit
 
-The scripts behind the `design-figure` skill: 58 kinds of chart and diagram in one look, with a check that refuses unreadable figures and numbers that are in no file.
+The scripts behind the `design-figure` skill: 58 kinds of chart and diagram in one look, plus 12 interactive ones for web pages, with a check that refuses unreadable figures and numbers that are in no file.
 
 ## When to use
 - Only as step 2 of `design-figure`: its command copies the blocks below into `figures/.kit/`.
@@ -27,7 +27,7 @@ The scripts behind the `design-figure` skill: 58 kinds of chart and diagram in o
 3. `kit.py example` lists the functions, `kit.py example <function>` prints a working call, `kit.py run <script>` runs one and stops it after 4 minutes. Run all of them in the foreground.
 
 ## Output
-Three files in `figures/.kit/`: `kit.py` (runner), `figkit.py` (figures and checks), `examples.py` (one call per function, with made-up numbers).
+Four files in `figures/.kit/`: `kit.py` (runner), `figkit.py` (figures and checks), `examples.py` (one call per function, with made-up numbers), `webkit.py` (interactive charts as one offline HTML file; needs only Python).
 
 ## Quality checklist
 - [ ] `kit.py check` prints `READY` before a figure is drawn.
@@ -218,6 +218,11 @@ def _use(*vs):
 
 
 # ---------------------------------------------------------------- helpers
+def _named(x):
+    """x may be names in order (Jan, Q1, V2): then places 0, 1, 2... and the names to write under them"""
+    x = list(x); return (list(range(len(x))), x) if any(isinstance(v, str) for v in x) else (x, None)
+def _write_names(ax, x, names):
+    if names: k = -(-len(x) // 8); ax.set_xticks(x[::k], names[::k])
 def _fig(width, height, **k): return plt.subplots(figsize=(WIDTH.get(width, width), height), **k)
 def _axes(ax, xlabel=None, ylabel=None, grid=None, xpct=False, ypct=False):
     if xlabel: ax.set_xlabel(xlabel)
@@ -283,15 +288,15 @@ def tradeoff(points, xlabel, ylabel, good=None, diagonal=None, links=(), pct=Tru
     _axes(ax, xlabel, ylabel, "both", pct, pct); return fig
 
 def bands(x, series, xlabel, ylabel, pct=True, ours=0, width="column", height=2.3, xticks=None, right=.24, nudge={}):
-    """change along an ordered x. series: {name: (values, lows, highs)}, the band is the range; or {name: [values]} when the data have no ranges, then short series get their values written on. At most 4 lines"""
-    fig, ax = _fig(width, height)
+    """change along an ordered x: numbers, or names such as ["Jan", "Feb"]. series: {name: (values, lows, highs)}, the band is the range; or {name: [values]} when the data have no ranges, then short series get their values written on. At most 4 lines"""
+    fig, ax = _fig(width, height); x, names = _named(x); _use(None if names else x)
     for i, (name, t) in enumerate(series.items()):
-        v, lo, hi = t if isinstance(t[0], (list, tuple)) else (t, None, None); _use(x, v, lo, hi)
+        v, lo, hi = t if isinstance(t[0], (list, tuple)) else (t, None, None); _use(v, lo, hi)
         if lo is not None: ax.fill_between(x, lo, hi, color=COLOR[i], alpha=.13, lw=0)
         elif len(v) <= 8 and len(series) == 1: [note(ax, a, b, _pct(b) if pct else _f(b, ',g'), 0, 8, "center", "bottom") for a, b in zip(x[:-1], v)]; name = f"{name}  {_pct(v[-1]) if pct else _f(v[-1], ',g')}"
         ax.plot(x, v, color=COLOR[i], marker=MARK[i], ms=5, mec="white", mew=.9, lw=2 if i == ours else 1.3, zorder=3 + (i == ours), clip_on=False)
         note(ax, x[-1], v[-1], name, 7, nudge.get(name, 0), fontweight="bold" if i == ours else None)
-    ax.set_xlim(x[0] - (.08 * (x[-1] - x[0]) if ax.texts[1:] and len(series) == 1 else 0), x[-1]); ax.margins(x=0); ax.set_ylim(0); ax.set_xticks(xticks or x); _axes(ax, xlabel, ylabel, "y", ypct=pct); _quiet(ax, "left"); return fig
+    ax.set_xlim(x[0] - (.08 * (x[-1] - x[0]) if ax.texts[1:] and len(series) == 1 else 0), x[-1]); ax.margins(x=0); ax.set_ylim(0); ax.set_xticks(x if names else xticks or x); _write_names(ax, x, names); _axes(ax, xlabel, ylabel, "y", ypct=pct); _quiet(ax, "left"); return fig
 
 def shares(rows, parts, xlabel=None, colors=None, width="column", height=None):
     """how wholes split, 2-5 parts that add to 100%. rows: [(name, [share, ...])]"""
@@ -664,9 +669,9 @@ def mosaic(rows, parts, xlabel, width="full", height=2.3):
 
 def stream(x, series, xlabel, ylabel, centered=False, width="full", height=2.0):
     """amounts of 2-5 parts over time; centered=True gives a stream around the middle (shape only, no exact reading)"""
-    fig, ax = _fig(width, height); _use(x, *series.values()); base = [-sum(v[i] for v in series.values()) / 2 if centered else 0 for i in range(len(x))]; H = []
+    fig, ax = _fig(width, height); x, names = _named(x); _use(None if names else x, *series.values()); base = [-sum(v[i] for v in series.values()) / 2 if centered else 0 for i in range(len(x))]; H = []
     for i, (n, v) in enumerate(series.items()): top = [a + b for a, b in zip(base, v)]; H.append(ax.add_patch(Polygon([*zip(x, base), *zip(x[::-1], top[::-1])], fc=COLOR[i], hatch=HATCH[i], ec="white", lw=.8))); base = top
-    ax.autoscale_view(); ax.set_xlim(x[0], x[-1]); _axes(ax, xlabel, ylabel, None if centered else "y"); _quiet(ax, "left"); ax.set_yticks([]) if centered else ax.set_ylim(0); _legend(fig, H, list(series)); return fig
+    ax.autoscale_view(); ax.set_xlim(x[0], x[-1]); _write_names(ax, x, names); _axes(ax, xlabel, ylabel, None if centered else "y"); _quiet(ax, "left"); ax.set_yticks([]) if centered else ax.set_ylim(0); _legend(fig, H, list(series)); return fig
 
 
 # ---------------------------------------------------------------- judge a predictor
@@ -899,7 +904,7 @@ def problems(fig, smallest=7):
         L += [c.get_transform().transform(g) for c in a.collections if hasattr(c, "get_segments") for g in c.get_segments()]
         for t in a.texts:
             if t.get_bbox_patch() or not t.get_text().strip(): continue
-            b = mpl.text.Text.get_window_extent(t, r).shrunk(.97, .7)
+            b = mpl.text.Text.get_window_extent(t, r).shrunk(.97, .86)
             if any(Path(g).intersects_bbox(b, filled=False) if len(g) > 1 else b.contains(*g[0]) for g in L if len(g)): out.append(f"text lies on a line or mark: {t.get_text()!r}")
     _shown[:] = dict.fromkeys(s for s, _, _ in T if any(q.isalpha() for q in s))
     lost = [v for v in _used if v not in _seen]
@@ -947,7 +952,7 @@ draw("intervals", lambda: intervals([(r["method"], *ranges(r, "gain")) for r in 
 draw("tradeoff", lambda: tradeoff([dict(x=r["gain"], y=r["cost"], name=r["method"], xr=ranges(r, "gain")[1], yr=ranges(r, "cost")[1], group=0 if r["method"] == "Ours" else None, ours=r["method"] == "Ours", at=(-6, 10, "right") if r["method"] == "Rule-based" else (5, 8, "left")) for r in M], "Gain", "Cost", xlim=(0, .65), ylim=(0, .3)))
 #: bands
 draw("bands", lambda: bands(made_up([1, 2, 4, 8]), {"Ours": made_up([[.2, .31, .38, .42], [.16, .27, .34, .37], [.24, .35, .43, .47]]), "Baseline": made_up([[.12, .17, .2, .22], [.09, .13, .16, .18], [.15, .21, .24, .26]])}, "Number of examples", "Gain"))
-draw("line", lambda: bands(made_up([1, 2, 3, 4]), {"Done in a day": made_up([.42, .47, .55, .61])}, "Quarter", "Share of requests"))
+draw("line", lambda: bands(["Q1", "Q2", "Q3", "Q4"], {"Done in a day": made_up([.42, .47, .55, .61])}, "Quarter", "Share of requests"))
 #: shares
 draw("shares", lambda: shares([(f"Group {q}", [derived(sum(G("ok", q)), "ok counted"), derived(len(G("ok", q)) - sum(G("ok", q)), "not ok counted")]) for q in "ABC"], ["Worked", "Failed"], "Share of runs"))
 #: heatmap
@@ -1059,6 +1064,238 @@ draw("plan", lambda: plan([(n, made_up(a), made_up(b), made_up(d)) for n, a, b, 
 draw("dashboard", lambda: dashboard([("runs", derived(len(C), "rows"), "{:,.0f}"), ("worked", derived(sum(r["ok"] for r in C) / len(C), "share"), "{:.0%}")], ["Q1", "Q2", "Q3", "Q4"], made_up([.42, .47, .55, .61]), "Quarter", "Share that worked"))
 #: log
 draw("log", lambda: log([("09:00", "Started", "new request", 0), ("09:04", "Stopped", "file was missing", 1), ("09:10", "Finished", "after one repair", 0)]))
+```
+
+```python
+# file: webkit.py
+"""Interactive charts for a web page or HTML report: one offline .html file. Python's standard library only.
+    python3 webkit.py example [KIND]        prints a working page.json (made-up numbers; no KIND: lists the 12 kinds)
+    python3 webkit.py build PAGE.json       writes PAGE.html next to it, or REFUSED and why
+page.json: {"title", "lang": "en" or "vi", "sources": ["data.csv"], "derived": {"19": "61 - 42"}, "charts": [{"kind", "title", "note", "data"}]}
+Every number drawn must be in a source file (csv, tsv, txt, md, json, xlsx; 0.42 also counts as 42) or in derived.
+"""
+import csv, html, io, json, pathlib, re, shutil, subprocess, sys, zipfile
+
+RENDER = r"""const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const N=(v,min=-1e9,max=1e9)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<min||v>max)throw Error('Invalid number: expected '+min+'–'+max);return v};
+const A=(v,min=1,max=12)=>{if(!Array.isArray(v)||v.length<min||v.length>max)throw Error('Expected array with '+min+'–'+max+' entries');return v};
+const S=v=>{if(typeof v!=='string'||v.length>140)throw Error('Expected text, max 140 characters');return v};
+function render(id,d,opt={}){
+ const L=opt.words||(x=>x),F=v=>typeof v==='number'?(opt.comma?String(v).replace('.',','):String(v)):v;
+ const dark=!!opt.dark,accent=opt.accent||'#e46722',bg=dark?'#161c23':'#ffffff',ink=dark?'#e9edf2':'#202a35',muted=dark?'#aab6c5':'#657381',line=dark?'#354252':'#dce3ea',soft=dark?'#232d38':'#f5f7fa',blue='#4285bd',green='#269473',bad='#d05d58',palette=[accent,blue,green,'#9273c2','#8898a8'];
+ let w=900,h=500,b='',i=0;
+ const t=(x,y,s,size=15,fill=ink,anchor='start',weight=500)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" text-anchor="'+anchor+'" font-weight="'+weight+'">'+E(s)+'</text>';
+ const tx=(x,y,s,max=28,size=15,fill=ink,anchor='middle',weight=600)=>{
+  S(s);let words=s.split(/\s+/),rows=[''];for(let word of words){if((rows.at(-1)+' '+word).trim().length>max&&rows.at(-1))rows.push(word);else rows[rows.length-1]=(rows.at(-1)+' '+word).trim()}
+  if(rows.length>3)rows=rows.slice(0,2).concat(rows.slice(2).join(' ').slice(0,max-1)+'…');
+  return rows.map((r,j)=>t(x,y+(j-(rows.length-1)/2)*(size+3),r.length>max+5?r.slice(0,max+4)+'…':r,size,fill,anchor,weight)).join('');
+ };
+ const rect=(x,y,W,H,fill=soft,stroke=line,r=10,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" '+extra+'/>';
+ const path=(d,stroke=line,sw=1.5,extra='')=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+sw+'" '+extra+'/>';
+ const cir=(x,y,r,fill,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'"/>';
+ const arrow=(d,c=accent)=>path(d,c,2,'marker-end="url(#arrow'+(opt.uid||'')+')"');
+ const hotspot=(s,tip)=>'<g tabindex="0" role="button" data-tip="'+E(tip)+'" style="cursor:pointer"><title>'+E(tip)+'</title>'+s+'</g>';
+ const node=(x,y,W,H,label,detail='',active=false)=>hotspot(rect(x,y,W,H,active?accent:soft,active?accent:line)+tx(x+W/2,y+H/2+(detail?-8:5),label,Math.floor(W/8),15,active?'#fff':ink)+ (detail?tx(x+W/2,y+H/2+16,detail,Math.floor(W/7),12,active?'#fff':muted,'middle',400):''),label+(detail?' — '+detail:''));
+ switch(id){
+ case 'workflow':{
+  const steps=A(d.steps,3,8).map(S),last=steps.length-1;h=steps.length*92+96;
+  b+=t(450,30,S(d.subtitle),13,muted,'middle');steps.forEach((s,j)=>{let y=52+j*92;if(j<last)b+=arrow('M450 '+(y+62)+' V'+(y+90));b+=node(280,y,340,62,s,(d.notes||[])[j]||'',opt.step===j);});
+  let y=52+(last-1)*92;b+=arrow('M620 '+(y+31)+' H790 V'+(y-61)+' H622');b+=tx(800,y-15,S(d.retry),12,13,muted,'start');break}
+ case 'architecture':{
+  const sources=A(d.sources,1,6),layers=A(d.layers,1,6);let y=110;b+=sources.map((s,j)=>node(28+j*(844/sources.length),20,844/sources.length-12,58,S(s))).join('');
+  sources.forEach((s,j)=>b+=path('M'+(28+j*(844/sources.length)+(844/sources.length-12)/2)+' 78 V92 H450',line,1.8));b+=arrow('M450 92 V108');
+  layers.forEach((l,j)=>{let children=l.children?A(l.children,1,4):[],H=children.length?134:72;b+=node(100,y,700,H,S(l.name),S(l.detail),false);if(children.length){b+=rect(101,y+1,698,H-2,soft,line);b+=tx(450,y+27,l.name,60,17);b+=tx(450,y+49,l.detail,85,12,muted);children.forEach((c,k)=>b+=node(118+k*(664/children.length),y+68,664/children.length-12,49,S(c)));}y+=H;if(j<layers.length-1){b+=arrow('M450 '+y+' V'+(y+28));y+=30}});h=y+24;break}
+ case 'dashboard':{
+  const ks=A(d.kpis,1,5),labels=A(d.labels,2,12),series=A(d.series,1,5),s=series[clamp(opt.series||0,0,series.length-1)],max=N(s.max,.001),vals=A(s.values,labels.length,labels.length).map(v=>N(v,0,max));h=470;
+  ks.forEach((k,j)=>{let x=25+j*850/ks.length,W=850/ks.length-10;b+=rect(x,22,W,94,soft,line)+tx(x+15,45,S(k.label),Math.floor(W/7),13,muted,'start')+t(x+15,93,S(k.value),31,ink,'start',750)});
+  b+=t(50,153,S(s.name),17,ink,'start',700);let X=80,Y=400,W=770,H=210;
+  for(let j=0;j<=4;j++){let y=Y-j*H/4;b+=path('M'+X+' '+y+' H'+(X+W))+t(X-12,y+4,F(+(max*j/4).toFixed(2))+S(s.unit),12,muted,'end')}
+  let pts=vals.map((v,j)=>[X+j*W/(vals.length-1),Y-v/max*H]);b+='<polygon points="'+X+','+Y+' '+pts.map(p=>p.join(',')).join(' ')+' '+(X+W)+','+Y+'" fill="'+accent+'" fill-opacity=".09"/><polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+accent+'" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+  pts.forEach(([x,y],j)=>b+=hotspot(cir(x,y,5,accent)+t(x,y-13,F(vals[j])+s.unit,13,ink,'middle')+t(x,427,S(labels[j]),12,muted,'middle'),labels[j]+': '+F(vals[j])+s.unit));break}
+ case 'graph':{
+  const ns=A(d.nodes,2,20),es=A(d.edges,1,35),map=new Map();ns.forEach(n=>{S(n.id);S(n.label);N(n.x,80,820);N(n.y,30,465);if(map.has(n.id))throw Error('Duplicate node id');map.set(n.id,n)});
+  es.forEach(e=>{A(e,3,3);let a=map.get(e[0]),c=map.get(e[1]);if(!a||!c||a===c)throw Error('Edge needs two existing distinct nodes');let dx=c.x-a.x,dy=c.y-a.y,L=Math.hypot(dx,dy);if(L<1)throw Error('Nodes overlap');let k=Math.min(38/L,.35);b+=arrow('M'+(a.x+dx*k)+' '+(a.y+dy*k)+' L'+(c.x-dx*k)+' '+(c.y-dy*k));b+=rect((a.x+c.x)/2-44,(a.y+c.y)/2-12,88,24,bg,'none',4)+tx((a.x+c.x)/2,(a.y+c.y)/2+4,S(e[2]),16,11,muted)});
+  ns.forEach((n,j)=>b+=hotspot(rect(n.x-76,n.y-27,152,54,j===0?accent:soft,j===0?accent:line)+tx(n.x,n.y+4,n.label,19,14,j===0?'#fff':ink),n.id+': '+n.label));h=503;break}
+ case 'radar':{
+  const axes=A(d.axes,3,10),series=A(d.series,1,5),cx=450,cy=242,r=165,pt=(j,v)=>[cx+r*v*Math.sin(j*Math.PI*2/axes.length),cy-r*v*Math.cos(j*Math.PI*2/axes.length)];h=510;
+  for(let k=1;k<=5;k++)b+='<polygon points="'+axes.map((_,j)=>pt(j,k/5).join(',')).join(' ')+'" fill="none" stroke="'+line+'"/>';
+  axes.forEach((a,j)=>{let [x,y]=pt(j,1),[xx,yy]=pt(j,1.26);b+=path('M'+cx+' '+cy+' L'+x+' '+y)+tx(xx,yy+4,S(a),20,14,muted)});
+  series.forEach((s,j)=>{let v=A(s.values,axes.length,axes.length).map(n=>N(n,0,100)),p=v.map((n,k)=>pt(k,n/100)),c=palette[j];b+='<polygon points="'+p.map(a=>a.join(',')).join(' ')+'" fill="'+c+'" fill-opacity=".13" stroke="'+c+'" stroke-width="2.5"/>';p.forEach(([x,y],k)=>b+=hotspot(cir(x,y,5,c),S(s.name)+' · '+axes[k]+': '+F(v[k])));let lx=25+j*850/series.length;b+=cir(lx+8,477,5,c)+tx(lx+20,481,s.name,25,13,ink,'start')});break}
+ case 'heatmap':{
+  const cols=A(d.columns,1,10),rows=A(d.rows,1,12);h=115+rows.length*60;let W=640/cols.length;
+  cols.forEach((c,j)=>b+=tx(230+j*W+W/2,42,S(c),20,14,muted));
+  rows.forEach((row,i)=>{let y=65+i*60;b+=tx(210,y+27,S(row.label),24,15,ink,'end');A(row.values,cols.length,cols.length).forEach((v,j)=>{N(v,0,100);let x=230+j*W;b+=hotspot(rect(x+3,y,W-6,49,accent,'none',7,'fill-opacity="'+(.12+.88*v/100)+'"')+t(x+W/2,y+31,F(v),17,v>=65?'#fff':ink,'middle',700),row.label+' · '+cols[j]+': '+F(v))})});
+  b+=t(230,h-15,'0 · '+L('low'),12,muted);for(let j=0;j<5;j++)b+=rect(295+j*31,h-29,27,16,accent,'none',3,'fill-opacity="'+(.12+j*.22)+'"');b+=t(460,h-15,'100 · '+L('high'),12,muted);break}
+ case 'gantt':{
+  let days=N(d.days,1,31);if(!Number.isInteger(days))throw Error('Days must be integer');let tasks=A(d.tasks,1,16),W=605/days;h=95+tasks.length*65;
+  for(let j=0;j<days;j++){let x=260+j*W;b+=path('M'+x+' 48 V'+(h-24))+t(x+W/2,34,L('D')+(j+1),days>15?9:13,muted,'middle')}
+  tasks.forEach((a,j)=>{let s=N(a.start,1,days),dur=N(a.duration,1,days),p=N(a.progress,0,100);if(s+dur-1>days)throw Error('Task exceeds roadmap');let y=57+j*65,x=260+(s-1)*W;b+=tx(242,y+20,S(a.name),28,14,ink,'end')+hotspot(rect(x+2,y,dur*W-4,35,accent,'none',6,'fill-opacity=".2"')+(p>0?rect(x+2,y,(dur*W-4)*p/100,35,accent,'none',6):'')+t(x+dur*W/2,y+23,p+'%',Math.min(12,W/2+4),p>55?'#fff':ink,'middle',700),a.name+' · '+p+'% · '+L('day')+' '+s+'–'+(s+dur-1))});break}
+ case 'timeline':{
+  let events=A(d.events,1,12);h=72+events.length*78;let active=opt.step??events.length-1;
+  b+=path('M186 43 V'+(43+(events.length-1)*78),line,3);
+  events.forEach((e,j)=>{let y=43+j*78,done=j<=active;b+=hotspot(t(148,y+5,S(e.time),13,muted,'end')+cir(186,y,11,done?accent:soft,done?accent:line)+ (done?t(186,y+4,'✓',12,'#fff','middle'):'' ) +tx(216,y-1,S(e.title),56,17,done?ink:muted,'start',700)+tx(216,y+23,S(e.detail),82,13,muted,'start',400),e.time+' · '+e.title+' — '+e.detail)});break}
+ case 'matrix':{
+  let items=A(d.items,1,10),weight=N(opt.weight??d.weight??50,0,100),X=78,Y=405,W=560,H=345;h=490;
+  [[X,Y-H,green],[X+W/2,Y-H,accent],[X,Y-H/2,blue],[X+W/2,Y-H/2,bad]].forEach(([x,y,c])=>b+=rect(x,y,W/2,H/2,c,'none',0,'fill-opacity=".055"'));
+  b+=path('M'+X+' '+(Y-H)+' V'+Y+' H'+(X+W),line,2)+path('M'+(X+W/2)+' '+(Y-H)+' V'+Y+' M'+X+' '+(Y-H/2)+' H'+(X+W),line,1,'stroke-dasharray="4 5"');
+  b+=t(90,80,L('Quick wins'),12,green)+t(370,80,L('Worth it, costly'),12,muted)+t(90,392,L('If time allows'),12,muted)+t(370,392,L('Later'),12,muted)+t(355,450,L('Effort')+' →',13,muted,'middle')+'<text x="25" y="240" transform="rotate(-90 25 240)" font-size="13" fill="'+muted+'" text-anchor="middle">'+L('Value')+' →</text>';
+  let ranked=items.map((a,j)=>({name:S(a.name),j,score:N(a.value,0,100)*weight/100+(100-N(a.effort,0,100))*(100-weight)/100})).sort((a,c)=>c.score-a.score);
+  items.forEach((a,j)=>{let x=X+W*a.effort/100,y=Y-H*a.value/100;b+=hotspot(cir(x,y,12,accent)+t(x,y+4,j+1,12,'#fff','middle',700),a.name+' · '+L('Value')+' '+F(a.value)+' · '+L('Effort')+' '+F(a.effort))});
+  b+=t(665,54,L('Ranking, weight of value')+' '+weight+'%',13,muted);
+  ranked.forEach((a,j)=>{let y=90+j*35;b+=t(665,y,a.j+1+'.',13,accent)+tx(685,y,a.name,22,12,ink,'start')+t(880,y,F(+a.score.toFixed(1)),13,ink,'end',700)});h=Math.max(h,110+ranked.length*35);break}
+ case 'impact':{
+  let metrics=A(d.metrics,1,9);h=70+metrics.length*122;
+  b+=t(365,30,S(d.before||L('BEFORE')),12,muted,'middle',700)+t(625,30,S(d.after||L('AFTER')),12,muted,'middle',700)+t(858,30,L('CHANGE'),12,muted,'end',700);
+  metrics.forEach((m,j)=>{let y=57+j*122,a=N(m.before),c=N(m.after),unit=S(m.unit),lower=m.better==='lower';if(!['lower','higher'].includes(m.better))throw Error('better must be lower or higher');let improved=lower?c<a:c>a,col=a===c?muted:improved?green:bad;let gain=unit==='%'?(c-a).toFixed(1)+' '+L('pts'):a===0?'n/a':((c-a)/Math.abs(a)*100).toFixed(1)+'%';if(!gain.startsWith('-')&&gain!=='n/a')gain='+'+gain;if(opt.comma)gain=gain.replace('.',',');b+=rect(24,y,852,104,soft,line,12)+tx(44,y+52,S(m.label),26,16,ink,'start')+t(365,y+60,F(a)+unit,26,muted,'middle',700)+t(495,y+60,'→',23,muted,'middle')+t(625,y+60,F(c)+unit,26,ink,'middle',750)+t(858,y+60,gain,16,col,'end',700)});break}
+ case 'sankey':{
+  let src=A(d.sources,1,8),targets=A(d.targets,1,5);let vals=src.map(s=>A(s.values,targets.length,targets.length).map(v=>N(v,0,1e6))),total=vals.flat().reduce((a,c)=>a+c,0);if(!total)throw Error('Total flow must be positive');let k=310/total,sy=65,ty=65,sp=[],tp=[],sumT=targets.map((_,j)=>vals.reduce((a,r)=>a+r[j],0));h=520;
+  src.forEach((s,j)=>{let v=vals[j].reduce((a,c)=>a+c,0),H=v*k;sp.push(sy);sy+=H+15;b+=rect(185,sp[j],16,H,palette[j%palette.length],'none',2)+tx(170,sp[j]+H/2+4,S(s.name)+' · '+F(v),23,13,ink,'end')});
+  targets.forEach((s,j)=>{let H=sumT[j]*k;tp.push(ty);ty+=H+25;b+=rect(690,tp[j],16,H,palette[j%palette.length],'none',2)+tx(720,tp[j]+H/2+4,S(s)+' · '+F(+sumT[j].toFixed(6)),21,13,ink,'start')});
+  let links='';vals.forEach((r,i)=>r.forEach((v,j)=>{if(!v)return;let W=v*k,y1=sp[i]+W/2,y2=tp[j]+W/2;links+=hotspot(path('M201 '+y1+' C370 '+y1+' 520 '+y2+' 690 '+y2,palette[i%palette.length],W,'stroke-opacity=".35"'),src[i].name+' → '+targets[j]+': '+F(v)+' '+S(d.unit));sp[i]+=W;tp[j]+=W}));b=links+b;b+=t(450,485,F(+total.toFixed(6))+' '+d.unit,13,muted,'middle');break}
+ case 'loop':{
+  let steps=A(d.steps,4,4),pos=[[450,75],[700,250],[450,425],[200,250]];h=510;
+  ['M560 75 C650 75 700 125 700 209','M700 291 C700 375 650 425 562 425','M340 425 C250 425 200 375 200 291','M200 209 C200 125 250 75 338 75'].forEach(p=>b+=arrow(p));
+  b+=cir(450,250,77,accent)+tx(450,255,S(d.center),16,19,'#fff');steps.forEach((s,j)=>{let [x,y]=pos[j];b+=node(x-110,y-39,220,78,S(s.title),S(s.detail),opt.step===j)});break}
+ default:throw Error('Unknown component')
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" font-family="system-ui, sans-serif" role="img" aria-label="'+E(id)+'"><defs><marker id="arrow'+(opt.uid||'')+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="'+accent+'"/></marker></defs><rect width="'+w+'" height="'+h+'" rx="12" fill="'+bg+'"/>'+b+'</svg>';
+}"""
+
+VI = {"low": "thấp", "high": "cao", "Quick wins": "Dễ và đáng làm", "Worth it, costly": "Đáng làm, tốn công", "If time allows": "Làm khi rảnh", "Later": "Để sau", "Effort": "Công sức", "Value": "Giá trị",
+      "Ranking, weight of value": "Xếp hạng, trọng số giá trị", "BEFORE": "TRƯỚC", "AFTER": "SAU", "CHANGE": "THAY ĐỔI", "pts": "điểm", "day": "ngày", "D": "N", "Show as a table": "Xem dạng bảng",
+      "Next step": "Bước tiếp", "Weight of value": "Trọng số giá trị", "Series": "Dãy số", "Item": "Mục", "Before": "Trước", "After": "Sau", "Start": "Bắt đầu", "Days": "Số ngày", "Done": "Đã xong",
+      "From": "Từ", "To": "Đến", "Relation": "Quan hệ", "Step": "Bước", "Detail": "Chi tiết", "Time": "Thời điểm", "Part": "Phần", "Point at or tap a part to read it.": "Rê chuột hoặc chạm vào một phần để đọc."}
+
+EXAMPLES = {
+    "workflow": {"steps": ["Receive request", "Draft answer", "Check by a person", "Send"], "notes": ["", "", "Must pass", ""], "retry": "Write again", "subtitle": "How a request is answered"},
+    "architecture": {"sources": ["Files", "Chat", "Web"], "layers": [{"name": "Intake", "detail": "Reads and cleans"}, {"name": "Core", "detail": "Plans and acts", "children": ["Planner", "Checker"]}, {"name": "Memory", "detail": "Keeps what was learned"}]},
+    "dashboard": {"kpis": [{"label": "Tasks done", "value": "120"}, {"label": "Accepted", "value": "91%"}], "labels": ["Q1", "Q2", "Q3", "Q4"], "series": [{"name": "Accepted", "values": [72, 77, 84, 91], "max": 100, "unit": "%"}, {"name": "Errors", "values": [12.5, 9, 6, 4.2], "max": 16, "unit": ""}]},
+    "graph": {"nodes": [{"id": "a", "label": "Course", "x": 450, "y": 70}, {"id": "b", "label": "Lesson", "x": 200, "y": 260}, {"id": "c", "label": "Quiz", "x": 700, "y": 260}], "edges": [["a", "b", "contains"], ["c", "a", "assesses"]]},
+    "radar": {"axes": ["Speed", "Accuracy", "Cost", "Recall"], "series": [{"name": "Ours", "values": [80, 88, 70, 85]}, {"name": "Baseline", "values": [60, 80, 75, 55]}]},
+    "heatmap": {"columns": ["V1", "V2", "V3"], "rows": [{"label": "Reading", "values": [30, 50, 75]}, {"label": "Writing", "values": [45, 60, 85]}]},
+    "gantt": {"days": 7, "tasks": [{"name": "Collect data", "start": 1, "duration": 3, "progress": 100}, {"name": "Train", "start": 3, "duration": 3, "progress": 40}, {"name": "Write", "start": 6, "duration": 2, "progress": 0}]},
+    "timeline": {"events": [{"time": "08:00", "title": "Run started", "detail": "Three files waiting"}, {"time": "08:04", "title": "File read", "detail": "120 rows"}, {"time": "08:09", "title": "Report sent", "detail": "One figure"}]},
+    "matrix": {"items": [{"name": "Search", "value": 90, "effort": 45}, {"name": "Export", "value": 60, "effort": 20}, {"name": "Mobile", "value": 75, "effort": 85}], "weight": 60},
+    "impact": {"metrics": [{"label": "Minutes per report", "before": 45, "after": 8, "unit": " min", "better": "lower"}, {"label": "Accepted", "before": 72, "after": 94, "unit": "%", "better": "higher"}]},
+    "sankey": {"sources": [{"name": "PDF", "values": [28, 12]}, {"name": "Slides", "values": [14, 11]}], "targets": ["Used", "Skipped"], "unit": "files"},
+    "loop": {"center": "Team", "steps": [{"title": "Plan", "detail": "Pick one goal"}, {"title": "Do", "detail": "Try it"}, {"title": "Check", "detail": "Measure"}, {"title": "Improve", "detail": "Keep what works"}]},
+}
+DIAGRAM = {"workflow", "architecture", "graph", "loop"}
+PLACE = {"x", "y", "days", "max", "weight", "id", "unit", "better"}   # layout and wording, not results
+NAMES = {"label", "labels", "name", "axes", "columns", "targets"}      # names may hold digits (Q1, V2)
+NUM = r"\d+(?:[.,]\d+)*"
+
+def values(text):
+    """Every reading of a number written in a text: 1,234.5 and 1.234,5 and 0.42 (also as 42%)."""
+    out = set()
+    for m in re.findall(NUM, text):
+        for x in {m.replace(",", ""), m.replace(".", "").replace(",", ".")}:
+            try: out.add(round(float(x), 6))
+            except ValueError: pass
+    return out
+
+def leaves(x):
+    if isinstance(x, (dict, list)): return [t for k in (x.items() if isinstance(x, dict) else x) for t in leaves(list(k) if isinstance(k, tuple) else k)]
+    return [str(x)]
+
+def source(path):
+    kind = path.suffix.lower()
+    if kind != ".xlsx":
+        text = path.read_text(encoding="utf-8-sig")
+        if kind == ".json": return " | ".join(leaves(json.loads(text)))
+        if kind in (".csv", ".tsv"):   # cell by cell, so that Q1,0.42 is not read as 1,0.42
+            first = text.split("\n", 1)[0]; sep = max("\t;,", key=first.count)
+            return " | ".join(c for row in csv.reader(io.StringIO(text), delimiter=sep) for c in row)
+        return text
+    with zipfile.ZipFile(path) as z:   # numbers as stored in the cells, and the texts
+        cells = [m[1] for n in z.namelist() if n.startswith("xl/worksheets/sheet") for a, m in ((c[1], re.search(r"<v>([^<]*)</v>", c[2])) for c in re.finditer(r"<c\b([^>]*)>(.*?)</c>", z.read(n).decode("utf-8"), re.S)) if m and 't="s"' not in a]
+        cells = [repr(round(float(c), 9)) if re.fullmatch(r"-?[\d.]+(?:[eE][-+]?\d+)?", c) else c for c in cells]
+        return " | ".join(cells) + " | " + (re.sub(r"<[^>]+>", " ", z.read("xl/sharedStrings.xml").decode("utf-8")) if "xl/sharedStrings.xml" in z.namelist() else "")
+
+def drawn(x, key=""):
+    """(where, number as written) for each number a reader will take as a result."""
+    if isinstance(x, dict):
+        for k, v in x.items(): yield from drawn(v, k)
+    elif isinstance(x, list):
+        for v in x: yield from drawn(v, key)
+    elif isinstance(x, (int, float)) and not isinstance(x, bool):
+        if key not in PLACE: yield key, repr(x)
+    elif isinstance(x, str) and key not in PLACE | NAMES:
+        for m in re.findall(NUM, x): yield key, m
+
+def table(kind, d, w):
+    if kind == "workflow": return [w("Step"), w("Detail")], [[s, (d.get("notes") or [])[i] if i < len(d.get("notes") or []) else ""] for i, s in enumerate(d["steps"])]
+    if kind == "loop": return [w("Step"), w("Detail")], [[s["title"], s["detail"]] for s in d["steps"]]
+    if kind == "architecture": return [w("Part"), w("Detail")], [[", ".join(d["sources"]), ""]] + [[l["name"], ", ".join([l["detail"], *l.get("children", [])])] for l in d["layers"]]
+    if kind == "graph": n = {x["id"]: x["label"] for x in d["nodes"]}; return [w("From"), w("Relation"), w("To")], [[n.get(a, a), r, n.get(b, b)] for a, b, r in d["edges"]]
+    if kind == "dashboard": return [w("Item"), *d["labels"]], [[s["name"], *[f"{v}{s['unit']}" for v in s["values"]]] for s in d["series"]] + [[k["label"], k["value"]] + [""] * (len(d["labels"]) - 1) for k in d["kpis"]]
+    if kind == "radar": return [w("Item"), *d["axes"]], [[s["name"], *s["values"]] for s in d["series"]]
+    if kind == "heatmap": return [w("Item"), *d["columns"]], [[r["label"], *r["values"]] for r in d["rows"]]
+    if kind == "gantt": return [w("Item"), w("Start"), w("Days"), w("Done")], [[t["name"], t["start"], t["duration"], f"{t['progress']}%"] for t in d["tasks"]]
+    if kind == "timeline": return [w("Time"), w("Step"), w("Detail")], [[e["time"], e["title"], e["detail"]] for e in d["events"]]
+    if kind == "matrix": return [w("Item"), w("Value"), w("Effort")], [[i["name"], i["value"], i["effort"]] for i in d["items"]]
+    if kind == "impact": return [w("Item"), w("Before"), w("After")], [[m["label"], f"{m['before']}{m['unit']}", f"{m['after']}{m['unit']}"] for m in d["metrics"]]
+    return [w("From"), *d["targets"]], [[s["name"], *s["values"]] for s in d["sources"]]
+
+CSS = """*{box-sizing:border-box}:root{color-scheme:light dark;--bg:#fff;--ink:#202a35;--soft:#5b6876;--line:#dce3ea;--key:#a8440a}@media(prefers-color-scheme:dark){:root{--bg:#161c23;--ink:#e9edf2;--soft:#aab6c5;--line:#354252;--key:#f59a63}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:980px;margin:auto;padding:32px 16px 56px}h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 24px}h2{font-size:20px;line-height:1.35;margin:0 0 12px}
+figure{margin:0 0 44px}.pic,.scroll{overflow-x:auto}.pic{border:1px solid var(--line);border-radius:12px}.pic svg{display:block;width:100%;height:auto;min-width:620px}.tip{min-height:1.6em;margin:10px 0;color:var(--soft)}.ctl{display:flex;gap:12px;align-items:center;margin:10px 0}.ctl:empty{display:none}
+button,select{font:inherit;color:var(--key);background:none;border:1px solid var(--key);border-radius:6px;min-height:44px;padding:0 16px}input{accent-color:var(--key)}summary{cursor:pointer;color:var(--key);min-height:32px}table{border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 18px 8px 0;border-bottom:1px solid var(--line)}p{margin:8px 0;color:var(--soft)}
+:focus-visible{outline:2px solid var(--key);outline-offset:2px}@media print{.ctl,.tip{display:none}.pic svg{min-width:0}figure{break-inside:avoid}}"""
+APP = """const mq=matchMedia('(prefers-color-scheme: dark)'),st={},W=x=>WORDS[x]||x;
+const o=(c,i,dark)=>({dark,accent:dark?'#e46722':'#c9540f',uid:'c'+i,words:W,comma:COMMA,step:c.kind==='timeline'?99:-1,...st[i]});
+const draw=(dark=mq.matches)=>CH.forEach((c,i)=>{document.getElementById('v'+i).innerHTML=render(c.kind,c.data,o(c,i,dark))});
+CH.forEach((c,i)=>{const box=document.getElementById('k'+i),set=v=>{st[i]=v;draw()};
+ if(/workflow|timeline|loop/.test(c.kind)){const n=(c.data.steps||c.data.events).length;let k=-1;const b=document.createElement('button');b.textContent=W('Next step');b.onclick=()=>set({step:k=(k+1)%n});box.append(b)}
+ if(c.kind==='dashboard'&&c.data.series.length>1){const s=document.createElement('select');s.setAttribute('aria-label',W('Series'));c.data.series.forEach((a,j)=>s.append(new Option(a.name,j)));s.onchange=()=>set({series:+s.value});box.append(s)}
+ if(c.kind==='matrix'){const l=document.createElement('label'),r=document.createElement('input'),v=document.createElement('span');r.type='range';r.min=0;r.max=100;r.value=c.data.weight??50;v.textContent=' '+r.value+'%';r.oninput=()=>{v.textContent=' '+r.value+'%';set({weight:+r.value})};l.append(W('Weight of value')+' ',r,v);box.append(l)}
+ document.getElementById('t'+i).textContent=W('Point at or tap a part to read it.')});
+for(const e of ['click','pointerover','focusin'])addEventListener(e,v=>{const h=v.target.closest?.('[data-tip]');if(h)document.getElementById('t'+h.closest('.pic').id.slice(1)).textContent=h.dataset.tip});
+mq.addEventListener('change',()=>draw());addEventListener('beforeprint',()=>draw(false));addEventListener('afterprint',()=>draw());draw();"""
+
+def build(path):
+    path = pathlib.Path(path); out = path.with_suffix(".html"); out.unlink(missing_ok=True)   # no old page after a refusal
+    page = json.loads(path.read_text(encoding="utf-8")); charts = page["charts"]; vi = page.get("lang") == "vi"; w = lambda x: VI.get(x, x) if vi else x
+    errs, have, given = [], set(), page.get("derived", {})
+    for name in page.get("sources", []):
+        f = path.parent / name
+        if f.is_file() and f.resolve() != path.resolve(): v = values(source(f)); have |= v | {round(x * 100, 6) for x in v if x <= 1}
+        else: errs.append(f"source {name} is not a file of the owner's numbers")
+    have |= set().union(*[values(k) for k in given]) if given else set()
+    for i, c in enumerate(charts, 1):
+        if c.get("kind") not in EXAMPLES: errs.append(f"chart {i}: kind must be one of {', '.join(EXAMPLES)}"); continue
+        if not c.get("title"): errs.append(f"chart {i}: no title")
+        text = {"title": c.get("title", ""), "note": c.get("note", "")}
+        bad = [f"{k} {n}" for k, n in [*([] if c["kind"] in DIAGRAM else drawn(c["data"])), *drawn(text)] if not values(n) & have]
+        if bad: errs.append(f"chart {i} ({c['kind']}): in no source and not in derived: " + ", ".join(dict.fromkeys(bad)))
+    if errs: sys.exit("REFUSED\n- " + "\n- ".join(errs))
+    js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/").replace("<!--", "<\\!--")
+    setup = f"const WORDS={js(VI if vi else {})},COMMA={js(vi)},CH={js(charts)};\n"; svgs, warn = [""] * len(charts), []
+    node = shutil.which("node")   # draws each chart once here, so it also shows where scripts do not run, and finds bad data
+    if node:
+        r = subprocess.run([node, "-"], input=RENDER + "\n" + setup + "process.stdout.write(JSON.stringify(CH.map((c,i)=>{try{return render(c.kind,c.data,{accent:'#c9540f',uid:'c'+i,words:x=>WORDS[x]||x,comma:COMMA,step:c.kind==='timeline'?99:-1})}catch(e){return {error:e.message}}})))", capture_output=True, text=True, encoding="utf-8", timeout=60)
+        if r.returncode: sys.exit("REFUSED\n- " + r.stderr[-600:])
+        svgs = json.loads(r.stdout)
+        errs = [f"chart {i} ({c['kind']}): {s['error']}" for i, (c, s) in enumerate(zip(charts, svgs), 1) if isinstance(s, dict)]
+        if errs: sys.exit("REFUSED\n- " + "\n- ".join(errs))
+        warn = [f"chart {i}: a text is too long and was cut, shorten it" for i, (c, s) in enumerate(zip(charts, svgs), 1) if "…</text>" in s]
+    else: warn = ["no node here: the page draws its charts when opened in a browser, but nothing was drawn or checked yet; a preview without scripts shows only the tables"]
+    e, body = html.escape, []
+    show = lambda x: str(x).replace(".", ",") if vi and isinstance(x, float) else re.sub(r"^(-?\d+)\.(\d+)", r"\1,\2", x) if vi and isinstance(x, str) else str(x)
+    for i, (c, s) in enumerate(zip(charts, svgs)):
+        head, rows = table(c["kind"], c["data"], w)
+        body.append(f'<figure><h2>{e(c["title"])}</h2><div class="pic" id="v{i}">{s}</div><div class="ctl" id="k{i}"></div><div class="tip" id="t{i}" aria-live="polite"></div>' + (f'<p>{e(c["note"])}</p>' if c.get("note") else "")
+                    + f'<details{"" if s else " open"}><summary>{w("Show as a table")}</summary><div class="scroll"><table><tr>' + "".join(f"<th>{e(str(h))}</th>" for h in head) + "</tr>" + "".join("<tr>" + "".join(f"<td>{e(show(x))}</td>" for x in r) + "</tr>" for r in rows) + "</table></div></details></figure>")
+    out.write_text(f'<!doctype html><html lang="{"vi" if vi else "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(page["title"])}</title><style>{CSS}</style></head><body><main><h1>{e(page["title"])}</h1>{"".join(body)}</main><script>{RENDER}\n{setup}{APP}</script></body></html>', encoding="utf-8")
+    print(f"ok {out} ({len(charts)} charts, {out.stat().st_size // 1024} KB)"); [print("WARNING", x) for x in warn]
+
+if __name__ == "__main__":
+    cmd = sys.argv[1:] or ["help"]
+    if cmd[0] == "example" and cmd[1:] and cmd[1] in EXAMPLES: print(json.dumps({"title": "Page title", "lang": "en", "sources": [] if cmd[1] in DIAGRAM else ["data.csv"], "derived": {}, "charts": [{"kind": cmd[1], "title": "The message in one sentence", "note": "", "data": EXAMPLES[cmd[1]]}]}, ensure_ascii=False, indent=1))
+    elif cmd[0] == "example": print("\n".join(EXAMPLES))
+    elif cmd[0] == "build" and cmd[1:]: build(cmd[1])
+    else: print(__doc__)
 ```
 
 ## Sources
