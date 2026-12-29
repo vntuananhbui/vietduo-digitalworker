@@ -1,6 +1,6 @@
 ---
 name: release-readiness
-description: Decide whether a change is ready to ship using evidence, risk, rollback, and communication.
+description: "Decide whether a change is ready to ship using evidence, risk, rollback, and communication. Dùng khi xét release, phát hành, sẵn sàng merge, chuẩn bị deploy."
 ---
 
 # Release Readiness
@@ -25,3 +25,7 @@ Return a clear Ready, Ready with conditions, or Not ready decision followed by e
 ## Guardrails
 
 Never infer passing checks that were not run. A green test suite does not replace verifying the important rendered or end-to-end behavior.
+
+## File in the project
+
+Save the result as `docs/releases/<version>.md`. Work through the project's `REVIEW_CHECKLIST.md` when it has one. List every check with the command that was run and its result, and list what was not checked. The decision is a recommendation: a person approves the merge and the release.

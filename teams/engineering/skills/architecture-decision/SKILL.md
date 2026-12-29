@@ -1,6 +1,6 @@
 ---
 name: architecture-decision
-description: Record a focused technical decision with context, alternatives, tradeoffs, and follow-up.
+description: "Record a focused technical decision with context, alternatives, tradeoffs, and follow-up. Dùng khi cần quyết định kỹ thuật, chọn kiến trúc, so sánh phương án."
 ---
 
 # Architecture Decision
@@ -25,3 +25,7 @@ Use: Status, Context, Decision, Alternatives, Consequences, Verification, and Fo
 ## Guardrails
 
 Do not invent system constraints. Do not use an architecture record to hide an unresolved product decision or to justify unnecessary infrastructure.
+
+## File in the project
+
+Save the record as `docs/decisions/<4-digit number>-<slug>.md`. Mark it Proposed until a person accepts it.

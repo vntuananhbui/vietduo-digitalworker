@@ -54,68 +54,6 @@
       ]
     },
     {
-      "slug": "engineering",
-      "name": "Engineering Team",
-      "summary": "Plan, build, review, test, and ship software with clear ownership.",
-      "category": "Engineering",
-      "outcome": "Take a software change from product intent to a verified release decision.",
-      "setupMinutes": 3,
-      "featured": true,
-      "package": "packages/engineering.md",
-      "manifest": "teams/engineering/team.vietduoteam.json",
-      "readme": "teams/engineering/README.md",
-      "members": 5,
-      "skills": [
-        "teams/engineering/skills/architecture-decision/SKILL.md",
-        "teams/engineering/skills/implementation-plan/SKILL.md",
-        "teams/engineering/skills/release-readiness/SKILL.md",
-        "teams/engineering/skills/systematic-debugging/SKILL.md",
-        "teams/engineering/skills/test-driven-development/SKILL.md",
-        "teams/engineering/skills/verification-before-completion/SKILL.md",
-        "teams/engineering/skills/paper-to-app/SKILL.md",
-        "teams/engineering/skills/build-paper-method/SKILL.md",
-        "teams/engineering/skills/build-demo-product/SKILL.md",
-        "teams/engineering/skills/check-paper-app/SKILL.md"
-      ],
-      "requires": {
-        "apps": [
-          "GitHub"
-        ]
-      },
-      "avatars": [
-        {
-          "key": "ada",
-          "name": "Ada",
-          "color": "purple",
-          "mascotExpression": "focused"
-        },
-        {
-          "key": "lin",
-          "name": "Lin",
-          "color": "green",
-          "mascotExpression": "thinking"
-        },
-        {
-          "key": "pixel",
-          "name": "Pixel",
-          "color": "cyan",
-          "mascotExpression": "happy"
-        },
-        {
-          "key": "rigel",
-          "name": "Rigel",
-          "color": "orange",
-          "mascotExpression": "curious"
-        },
-        {
-          "key": "kestrel",
-          "name": "Kestrel",
-          "color": "pink",
-          "mascotExpression": "focused"
-        }
-      ]
-    },
-    {
       "slug": "100x-marketing",
       "name": "100x Marketing Team",
       "summary": "Find a sharp position, ship campaigns quickly, and learn from measured experiments.",
@@ -225,6 +163,72 @@
           "key": "diagram-architect",
           "name": "Diagram Architect",
           "color": "yellow"
+        }
+      ]
+    },
+    {
+      "slug": "engineering",
+      "name": "Engineering Team",
+      "summary": "Turn a product change into a scoped plan, reviewed implementation, and release decision.",
+      "category": "Engineering",
+      "outcome": "Convert a product request into an owned, sequenced implementation plan",
+      "setupMinutes": 4,
+      "featured": true,
+      "package": "packages/engineering.md",
+      "manifest": "teams/engineering/team.vietduoteam.json",
+      "readme": "teams/engineering/README.md",
+      "members": 5,
+      "skills": [
+        "teams/engineering/skills/architecture-decision/SKILL.md",
+        "teams/engineering/skills/build-demo-product/SKILL.md",
+        "teams/engineering/skills/build-paper-method/SKILL.md",
+        "teams/engineering/skills/check-paper-app/SKILL.md",
+        "teams/engineering/skills/implementation-plan/SKILL.md",
+        "teams/engineering/skills/paper-to-app/SKILL.md",
+        "teams/engineering/skills/release-readiness/SKILL.md",
+        "teams/engineering/skills/systematic-debugging/SKILL.md",
+        "teams/engineering/skills/test-driven-development/SKILL.md",
+        "teams/engineering/skills/verification-before-completion/SKILL.md"
+      ],
+      "requires": {
+        "apps": [
+          "GitHub"
+        ]
+      },
+      "folder": "teams/engineering",
+      "kind": "department",
+      "main": "teams/engineering/team.md",
+      "author": "VietDuo",
+      "avatars": [
+        {
+          "key": "ada",
+          "name": "Huy",
+          "color": "purple",
+          "mascotExpression": "focused"
+        },
+        {
+          "key": "lin",
+          "name": "Hùng",
+          "color": "green",
+          "mascotExpression": "thinking"
+        },
+        {
+          "key": "pixel",
+          "name": "Trang",
+          "color": "cyan",
+          "mascotExpression": "happy"
+        },
+        {
+          "key": "rigel",
+          "name": "Bảo",
+          "color": "orange",
+          "mascotExpression": "curious"
+        },
+        {
+          "key": "kestrel",
+          "name": "An",
+          "color": "pink",
+          "mascotExpression": "focused"
         }
       ]
     },

@@ -4,11 +4,19 @@ A balanced five-person product engineering team for taking a change from idea to
 
 ## Members
 
-- **Ada — Tech Lead:** scopes work, coordinates ownership, and makes tradeoffs explicit.
-- **Lin — Backend Engineer:** owns APIs, data, reliability, and security boundaries.
-- **Pixel — Frontend Engineer:** owns interaction design, accessibility, and rendered quality.
-- **Rigel — QA and Release Engineer:** owns reproduction, risk-based testing, and release readiness.
-- **Kestrel — DevOps and Security Engineer:** owns builds, deployments, environment parity, and secrets hygiene.
+- **Huy — Tech Lead:** scopes work, coordinates ownership, and makes tradeoffs explicit.
+- **Hùng — Backend Engineer:** owns APIs, data, reliability, and security boundaries.
+- **Trang — Frontend Engineer:** owns interaction design, accessibility, and rendered quality.
+- **Bảo — QA and Release Engineer:** owns reproduction, risk-based testing, and release readiness.
+- **An — DevOps and Security Engineer:** owns builds, deployments, environment parity, and secrets hygiene.
+
+## How it works
+
+1. Huy sizes the request, writes the plan and waits for your approval. No code comes first.
+2. Each task has one owner, who reports `DONE`, `NEEDS_INFO` or `BLOCKED` with real command results.
+3. Huy ends with Ready, Ready with conditions or Not ready. You approve the merge and the release.
+
+Plans, decisions and release checks are saved in the project's `docs/`. The playbooks also start on Vietnamese phrases.
 
 ## Included skills
 
@@ -23,10 +31,10 @@ The last three are adapted from [obra/superpowers](https://github.com/obra/super
 
 ### Turning a paper into an app
 
-- **Paper to App** (Ada): writes the real use cases and the contract first, then runs the hand-offs, fix rounds and delivery.
-- **Build Paper Method** (Lin): implements the method, attacks its guarantees, and reruns the paper's experiments.
-- **Build Demo Product** (Pixel): builds the landing page and an app that does every use case with the user's own data.
-- **Check Paper App** (Rigel): checks a frozen version against the paper, the use cases and the owner's own words; on a recheck, only what changed plus the main flow.
+- **Paper to App** (Huy): writes the real use cases and the contract first, then runs the hand-offs, fix rounds and delivery.
+- **Build Paper Method** (Hùng): implements the method, attacks its guarantees, and reruns the paper's experiments.
+- **Build Demo Product** (Trang): builds the landing page and an app that does every use case with the user's own data.
+- **Check Paper App** (Bảo): checks a frozen version against the paper, the use cases and the owner's own words; on a recheck, only what changed plus the main flow.
 
 ## Helpful connections
 

@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: "Use when implementing any feature or bugfix, before writing implementation code. Dùng khi bắt đầu viết code cho tính năng hoặc bản sửa lỗi: viết test trước."
 ---
 
 # Test-Driven Development (TDD)

@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+description: "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes. Dùng khi sửa lỗi, tìm nguyên nhân gốc, test thất bại, app chạy sai hoặc bị treo."
 ---
 
 # Systematic Debugging

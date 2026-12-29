@@ -10,6 +10,8 @@ export const MAIN_FILES = ["team.md", "bot.md"];
 /** Written by scripts/build-catalog.mjs; a submission never needs to send them. */
 export const GENERATED_IN_FOLDER = ["team.vietduoteam.json"];
 export const GENERATED_MARK = "# Generated from teams/";
+/** Teams the maintainers feature. Set here, not in a folder's frontmatter, so a submission can't feature itself. */
+const FEATURED = new Set(["engineering"]);
 export const COLORS = new Set(["green", "blue", "red", "orange", "purple", "cyan", "pink", "yellow", "teal", "coral"]);
 const FOLDER_MAX_BYTES = 4 * 1024 * 1024, AVATAR_MAX_BYTES = 64 * 1024, V1_MAX_SKILLS = 20, V1_MAX_MARKDOWN = 1_000_000;
 const KEY = /^[a-z0-9][a-z0-9_-]*$/;
@@ -214,7 +216,9 @@ export function packageV1(folder) {
     author: base.author, license: base.license,
     ...(Array.isArray(meta.tags) && meta.tags.every((tag) => text(tag, 80)) && meta.tags.length <= 30 ? { tags: meta.tags } : {}),
     outcomes: base.outcomes, setupMinutes: base.setupMinutes,
-    requirements: { apps: base.apps, capabilities: Array.isArray(meta.requirements?.capabilities) ? meta.requirements.capabilities.filter((value) => text(value, 80)).slice(0, 20) : [] },
+    ...(FEATURED.has(slug) ? { featured: true } : {}),
+    requirements: { apps: base.apps, capabilities: Array.isArray(meta.requirements?.capabilities) ? meta.requirements.capabilities.filter((value) => text(value, 80)).slice(0, 20) : [],
+      ...(Array.isArray(meta.requirements?.platforms) ? { platforms: meta.requirements.platforms.filter((value) => text(value, 80)).slice(0, 20) } : {}) },
     agents: inline ? agents : agents.map(({ skills: _skills, ...agent }) => agent),
     ...(leader && keys.has(leader) ? { chiefOfStaff: leader } : {}),
     ...(rooms.length ? { rooms } : {}), ...(routines.length ? { routines } : {}), ...(playbooks.length ? { playbooks } : {}),
@@ -329,6 +333,7 @@ export function catalogEntry(folder, hasPackage) {
   const author = catalogAuthor(folder);
   return {
     slug, name: meta.name.trim(), summary: meta.tagline.trim(), category: base.category, outcome: base.outcomes[0].slice(0, 300), setupMinutes: base.setupMinutes,
+    ...(FEATURED.has(slug) ? { featured: true } : {}),
     ...(hasPackage ? { package: `packages/${slug}.md` } : {}),
     manifest: `teams/${slug}/team.vietduoteam.json`, readme: `teams/${slug}/README.md`,
     members: meta.agents.length,
